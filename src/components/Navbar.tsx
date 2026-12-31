@@ -21,9 +21,8 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  // Dark hero pages start translucent over dark navy; inner pages start over light paper
-  const hasDarkHero =
-    pathname === "/" || pathname === "/fasilitas-produksi";
+  // Dark hero only on /fasilitas-produksi; Beranda & inner pages have clean bright white canvas
+  const hasDarkHero = pathname === "/fasilitas-produksi";
 
   useMotionValueEvent(scrollY, "change", (latest) => {
     setScrolled(latest > 36);
