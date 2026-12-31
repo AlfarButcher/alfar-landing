@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+:root {
+  --brand-red: #e31e24;
+  --brand-red-dark: #c1151b;
+  --brand-navy: #1b3b4b;
+  --brand-navy-deep: #0d1f2a;
+  --brand-navy-ink: #111d24;
+  --brand-paper: #f8f7f4;
+  --brand-surface: #ffffff;
+  --brand-border: rgba(27, 59, 75, 0.12);
+}
+
+@theme inline {
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--brand-paper);
+  color: var(--brand-navy-ink);
+  font-family: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+.font-display {
+  font-family: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+.font-editorial {
+  font-family: var(--font-instrument-serif), Georgia, serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Apple-style frosted glass surface */
+.glass-pill {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  border: 1px solid rgba(27, 59, 75, 0.12);
+  box-shadow:
+    0 12px 36px -12px rgba(13, 31, 42, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.glass-dark {
+  background: rgba(20, 44, 58, 0.56);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 20px 50px -20px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.glass-light-float {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(18px) saturate(170%);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 20px 48px -18px rgba(13, 31, 42, 0.24);
+}
+
+/* Subtle cold-chain architectural grid */
+.bg-cold-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.bg-paper-grid {
+  background-image:
+    linear-gradient(to right, rgba(27, 59, 75, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(27, 59, 75, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Subtle pulse indicator for live cold-chain status */
+@keyframes softPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(1.25);
+  }
+}
+
+.live-dot {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: softPulse 2.4s ease-in-out infinite;
+  }
+}
