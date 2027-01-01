@@ -9,26 +9,26 @@ import { Reveal, StaggerGroup, StaggerItem } from "@/components/MotionPrimitives
 import { buildWhatsappUrl, siteConfig } from "@/data/siteConfig";
 
 const ADVANTAGES = [
-  { icon: Scale, title: "Potongan Presisi", description: "Gramasi konsisten sesuai spesifikasi kebutuhan bisnis Anda." },
-  { icon: Snowflake, title: "Rantai Dingin", description: "Pembekuan cepat dan penyimpanan pada suhu terkontrol." },
-  { icon: ClipboardCheck, title: "Kontrol Kualitas", description: "Pengecekan mutu dari penerimaan hingga pengemasan." },
-  { icon: PackageCheck, title: "Pasokan Terencana", description: "Produk segar dan beku untuk berbagai kebutuhan operasional." },
+  { icon: Scale, title: "Potongan Presisi", description: "Gramasi konsisten" },
+  { icon: Snowflake, title: "Rantai Dingin", description: "Suhu selalu terkontrol" },
+  { icon: ClipboardCheck, title: "Kontrol Kualitas", description: "Di setiap tahap produksi" },
+  { icon: PackageCheck, title: "Pasokan Terencana", description: "Untuk kebutuhan bisnis" },
 ];
 
 const PRODUCTS = [
-  { title: "Boneless Dada", description: "BSB · 250 gr, 500 gr, 1 kg", image: "/images/products/dada-boneless.jpg", category: "Boneless" },
-  { title: "Boneless Paha", description: "BSL · Fresh & Frozen", image: "/images/products/paha-boneless.jpg", category: "Boneless" },
-  { title: "Ayam Utuh & Potong", description: "Karkas · Potong 8 & 10", image: "/images/products/ayam-potong.jpg", category: "Karkas" },
-  { title: "Middle Wing", description: "Parting · Frozen", image: "/images/products/middle-wing.jpg", category: "Parting" },
-  { title: "Chicken Saikoro", description: "Potongan dadu siap olah", image: "/images/products/chicken-saikoro.jpg", category: "Olahan" },
-  { title: "Daging Ayam Giling", description: "250 gr, 500 gr, 1 kg", image: "/images/products/daging-giling.png", category: "Giling" },
+  { title: "Boneless Dada", image: "/images/products/dada-boneless.jpg" },
+  { title: "Boneless Paha", image: "/images/products/paha-boneless.jpg" },
+  { title: "Ayam Utuh & Potong", image: "/images/products/ayam-potong.jpg" },
+  { title: "Middle Wing", image: "/images/products/middle-wing.jpg" },
+  { title: "Chicken Saikoro", image: "/images/products/chicken-saikoro.jpg" },
+  { title: "Daging Ayam Giling", image: "/images/products/daging-giling.png" },
 ];
 
 const STATS = [
-  { value: siteConfig.stats.dailyCapacity, label: "Kapasitas olah harian" },
-  { value: siteConfig.stats.activeSkus, label: "Varian produk" },
-  { value: siteConfig.stats.gramasiTolerance, label: "Toleransi gramasi" },
-  { value: siteConfig.stats.coldStorageTemp, label: "Suhu cold storage" },
+  { icon: Factory, value: siteConfig.stats.dailyCapacity, label: "Kapasitas olah harian" },
+  { icon: Box, value: siteConfig.stats.activeSkus, label: "Varian produk" },
+  { icon: Scale, value: siteConfig.stats.gramasiTolerance, label: "Toleransi gramasi" },
+  { icon: Snowflake, value: siteConfig.stats.coldStorageTemp, label: "Suhu cold storage" },
 ];
 
 const PROCESS = [
@@ -39,140 +39,123 @@ const PROCESS = [
 ];
 
 const container = "mx-auto max-w-7xl px-5 sm:px-8 lg:px-10";
-const heading = "font-display text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-[46px] lg:leading-[1.12]";
-const eyebrow = "text-xs font-bold uppercase tracking-[0.16em] text-[#e31e24]";
-const primaryButton = "group inline-flex items-center justify-center gap-2 rounded-full bg-[#e31e24] px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#c1151b] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e31e24]";
-const secondaryButton = "group inline-flex items-center justify-center gap-2 rounded-full border border-[#1b3b4b]/20 px-6 py-3.5 text-sm font-semibold text-[#111d24] transition hover:border-[#e31e24] hover:text-[#e31e24]";
+const heading = "font-display text-3xl font-extrabold tracking-[-0.04em] sm:text-[36px] leading-[1.15]";
+const eyebrow = "inline-flex w-fit items-center gap-2 rounded-full bg-[#e31e24]/8 px-3 py-1.5 text-xs font-semibold text-[#1b3b4b] before:size-1.5 before:rounded-full before:bg-[#e31e24]";
+const primaryButton = "group inline-flex items-center justify-center gap-2 rounded-2xl bg-[#e31e24] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#c1151b] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e31e24]";
+const secondaryButton = "group inline-flex items-center justify-center gap-2 rounded-2xl border border-[#1b3b4b]/25 px-5 py-3 text-sm font-semibold text-[#111d24] transition hover:border-[#e31e24] hover:text-[#e31e24]";
 
 export function HomeClient() {
   return (
-    <div className="bg-white text-[#111d24]">
-      <section className="bg-[#f8f7f4] pt-28 pb-10 sm:pt-36 lg:pt-36 lg:pb-14">
-        <div className={container}>
-          <div className="grid items-center gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
-            <Reveal className="max-w-xl">
-              <p className={eyebrow}>Alfar Butcher · Soreang, Bandung</p>
-              <h1 className="mt-5 font-display text-[42px] font-extrabold leading-[1.09] tracking-[-0.055em] sm:text-[58px] lg:text-[65px]">
-                Potongan presisi.<br />
-                <span className="font-editorial font-normal italic text-[#e31e24]">Rantai dingin</span> terjaga.
-              </h1>
-              <p className="mt-6 max-w-lg text-base leading-relaxed text-[#1b3b4b]/80 sm:text-lg">
-                Mitra manufaktur pengolahan daging ayam segar dan beku untuk HoReCa, modern trade, katering, dan ritel. Dari proses produksi hingga pasokan, kualitas selalu menjadi prioritas.
-              </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Link href="/produk" className={primaryButton}>
-                  Lihat Produk <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-                </Link>
-                <a href={siteConfig.plant3dUrl} target="_blank" rel="noopener noreferrer" className={secondaryButton}>
-                  <Box className="size-4" /> Tur Pabrik 3D <ArrowUpRight className="size-4" />
-                </a>
-              </div>
-              <div className="mt-9 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[#1b3b4b]/12 pt-5 text-xs font-medium text-[#1b3b4b]/80">
-                <span className="flex items-center gap-1.5"><Check className="size-4 text-[#e31e24]" /> Fresh & Frozen</span>
-                <span className="flex items-center gap-1.5"><Check className="size-4 text-[#e31e24]" /> Traceability batch</span>
-                <span className="flex items-center gap-1.5"><Check className="size-4 text-[#e31e24]" /> Pasokan B2B</span>
-              </div>
-            </Reveal>
+    <div className="overflow-hidden bg-white text-[#111d24]">
+      <svg aria-hidden="true" width="0" height="0" className="absolute">
+        <defs>
+          <clipPath id="landing-hero-shape" clipPathUnits="objectBoundingBox">
+            <path d="M .69 0 H 1 V 1 H .044 Q 0 1 .015 .94 L .29 .38 Q .34 .27 .47 .21 Q .59 .15 .62 .07 Q .66 0 .69 0 Z" />
+          </clipPath>
+          <clipPath id="landing-about-shape" clipPathUnits="objectBoundingBox">
+            <path d="M .24 0 H .95 Q 1 0 1 .1 V .64 Q 1 .71 .94 .77 L .81 .94 Q .77 1 .70 1 H .05 Q 0 1 0 .90 V .36 Q 0 .30 .05 .24 L .16 .06 Q .20 0 .24 0 Z" />
+          </clipPath>
+        </defs>
+      </svg>
 
-            <Reveal delay={0.1} className="relative min-w-0 pb-8 sm:pb-10">
-              <div className="relative h-[350px] overflow-hidden rounded-[28px] bg-[#1b3b4b] shadow-xl shadow-[#1b3b4b]/10 sm:h-[480px] lg:h-[530px]">
-                <img src="/images/landing/poultry-production.webp" alt="Ilustrasi proses produksi daging ayam di fasilitas pengolahan modern" fetchPriority="high" className="h-full w-full object-cover object-[58%_center]" />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0d1f2a]/65 via-transparent to-transparent" />
-                <div className="absolute bottom-12 left-5 right-5 text-white sm:bottom-14 sm:left-7">
-                  <p className="text-xs font-medium text-white/80">Ilustrasi proses produksi</p>
-                  <p className="mt-1 font-display text-xl font-bold sm:text-2xl">Terjaga di setiap proses.</p>
-                </div>
-              </div>
-              <div className="glass-light-float absolute bottom-0 right-3 flex items-center gap-4 rounded-2xl p-4 sm:right-6 sm:px-6 sm:py-5">
-                <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-[#1b3b4b] text-white"><Snowflake className="size-6" /></div>
-                <div>
-                  <p className="text-xs font-medium text-[#1b3b4b]/75">Air Blast Freezer</p>
-                  <p className="font-display text-2xl font-extrabold tracking-tight">{siteConfig.stats.abfTemp}</p>
-                </div>
-              </div>
-            </Reveal>
+      <section className="relative mx-auto max-w-[1600px] bg-[#f8f7f4]/55 lg:min-h-[510px]">
+        <div className={`${container} relative z-10 pt-28 pb-8 sm:pt-32 lg:pt-32 lg:pb-14`}>
+          <Reveal className="max-w-xl lg:w-[47%]">
+            <p className={eyebrow}>Manufaktur daging ayam · Bandung</p>
+            <h1 className="mt-4 font-display text-[40px] font-extrabold leading-[1.11] tracking-[-0.05em] sm:text-[52px] lg:text-[54px] xl:text-[60px]">
+              Potongan Presisi.<br />
+              Rantai Dingin<br />Terjaga<span className="text-[#e31e24]">.</span>
+            </h1>
+            <p className="mt-4 max-w-lg text-base leading-relaxed text-[#1b3b4b]/85 sm:text-lg">
+              Mitra pasokan daging ayam segar dan beku untuk HoReCa, modern trade, katering, dan ritel.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link href="/produk" className={primaryButton}>
+                Lihat Produk <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+              <a href={siteConfig.plant3dUrl} target="_blank" rel="noopener noreferrer" className={secondaryButton}>
+                <Box className="size-4 text-[#e31e24]" /> Tur Pabrik 3D
+              </a>
+            </div>
+          </Reveal>
+        </div>
+        <div className="landing-hero-visual relative mx-5 h-[285px] sm:mx-8 sm:h-[390px] lg:absolute lg:inset-y-0 lg:right-0 lg:mx-0 lg:h-full lg:w-[56%]">
+          <div aria-hidden="true" className="landing-hero-ribbon absolute inset-0 bg-[#1b3b4b]/12" />
+          <div className="landing-hero-photo absolute inset-0 overflow-hidden bg-[#1b3b4b]">
+            <img src="/images/landing/poultry-production.webp" alt="Ilustrasi proses pengolahan daging ayam" fetchPriority="high" className="h-full w-full object-cover object-[66%_center]" />
+            <div aria-hidden="true" className="landing-hero-corner absolute inset-0 bg-white/25" />
+            <span className="absolute right-4 bottom-3 rounded-md bg-[#0d1f2a]/65 px-2 py-1 text-[10px] text-white">Ilustrasi produksi</span>
           </div>
         </div>
       </section>
 
-      <section aria-label="Keunggulan Alfar Butcher" className="border-y border-[#1b3b4b]/10 bg-white">
-        <StaggerGroup className={`${container} grid grid-cols-1 gap-y-7 py-9 sm:grid-cols-2 lg:grid-cols-4 lg:gap-y-0 lg:py-11`}>
+      <section aria-label="Keunggulan Alfar Butcher">
+        <StaggerGroup className={`${container} grid grid-cols-2 gap-y-6 py-8 lg:grid-cols-4 lg:py-10`}>
           {ADVANTAGES.map(({ icon: Icon, title, description }, index) => (
-            <StaggerItem key={title} className={`flex gap-3.5 sm:px-4 lg:px-5 ${index > 0 ? "lg:border-l lg:border-[#1b3b4b]/10" : "lg:pl-0"}`}>
-              <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#f8f7f4] text-[#e31e24]"><Icon className="size-5" strokeWidth={1.8} /></div>
+            <StaggerItem key={title} className={`flex flex-col items-center gap-2.5 px-3 text-center ${index % 2 === 1 ? "border-l border-[#1b3b4b]/15" : ""} ${index === 2 ? "lg:border-l lg:border-[#1b3b4b]/15" : ""}`}>
+              <span className="flex size-12 items-center justify-center rounded-2xl bg-[#e31e24]/8 text-[#e31e24]"><Icon className="size-6" strokeWidth={2} /></span>
               <div>
-                <h2 className="font-display text-sm font-extrabold">{title}</h2>
-                <p className="mt-1 text-sm leading-relaxed text-[#1b3b4b]/75">{description}</p>
+                <h2 className="text-sm font-bold">{title}</h2>
+                <p className="mt-0.5 text-xs text-[#1b3b4b]/80 sm:text-sm">{description}</p>
               </div>
             </StaggerItem>
           ))}
         </StaggerGroup>
       </section>
 
-      <section className={`${container} py-16 sm:py-24 lg:py-28`}>
-        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-20">
-          <Reveal className="relative overflow-hidden rounded-[28px] border border-[#1b3b4b]/10 bg-[#f8f7f4]">
-            <div className="grid grid-cols-2 gap-2 p-3 sm:p-5">
-              <div className="overflow-hidden rounded-2xl bg-white"><img src="/images/products/dada-boneless.jpg" alt="Fillet dada ayam Alfar Butcher" loading="lazy" className="aspect-square w-full object-contain" /></div>
-              <div className="overflow-hidden rounded-2xl bg-white"><img src="/images/products/ayam-utuh.jpg" alt="Ayam utuh Alfar Butcher" loading="lazy" className="aspect-square w-full object-contain" /></div>
-              <div className="flex flex-col justify-between rounded-2xl bg-[#1b3b4b] p-5 text-white sm:p-7">
-                <img src="/images/logos/logo-square-duotone.png" alt="Logo Alfar Butcher" loading="lazy" className="h-14 w-14 object-contain sm:h-19 sm:w-19" />
-                <p className="mt-4 font-display text-lg font-bold leading-tight sm:text-2xl">Alfar Butcher</p>
-              </div>
-              <div className="overflow-hidden rounded-2xl bg-white"><img src="/images/products/paha-boneless.jpg" alt="Fillet paha ayam Alfar Butcher" loading="lazy" className="aspect-square w-full object-contain" /></div>
+      <section className={`${container} py-8 sm:py-12`}>
+        <div className="grid items-center gap-8 md:grid-cols-2 lg:gap-20">
+          <Reveal className="relative h-[260px] rounded-[28px] bg-[#1b3b4b]/12 sm:h-[340px]">
+            <div className="landing-about-photo absolute inset-0 overflow-hidden bg-[#1b3b4b]">
+              <img src="/images/landing/boneless-preparation.webp" alt="Ilustrasi potongan dada dan paha ayam segar" loading="lazy" className="h-full w-full object-cover" />
             </div>
           </Reveal>
-          <Reveal delay={0.08}>
+          <Reveal delay={0.06}>
             <p className={eyebrow}>Tentang Kami</p>
-            <h2 className={`mt-3 ${heading}`}>Kualitas yang konsisten, untuk bisnis yang terus tumbuh.</h2>
-            <p className="mt-5 text-base leading-relaxed text-[#1b3b4b]/80">Berbasis di Soreang, Kabupaten Bandung, Alfar Butcher mengolah dan menyediakan berbagai potongan daging ayam dengan standar produksi dan rantai dingin yang terkontrol.</p>
-            <ul className="mt-6 space-y-3.5 text-sm font-medium text-[#1b3b4b]">
-              {["Spesifikasi potongan sesuai kebutuhan dapur dan industri", "Pengolahan, pengemasan, dan penyimpanan terintegrasi", "Dukungan pasokan untuk bisnis dan ritel"].map((benefit) => (
-                <li key={benefit} className="flex items-start gap-3"><Check className="mt-0.5 size-4 shrink-0 text-[#e31e24]" />{benefit}</li>
+            <h2 className={`mt-3 ${heading}`}>Kualitas konsisten untuk bisnis yang terus tumbuh.</h2>
+            <p className="mt-3 leading-relaxed text-[#1b3b4b]/85">Alfar Butcher menghadirkan produk ayam berkualitas dengan standar produksi dan rantai dingin terkontrol di Soreang, Bandung.</p>
+            <ul className="mt-4 space-y-2 text-sm font-medium text-[#1b3b4b]">
+              {["Potongan sesuai kebutuhan bisnis", "Pengolahan dan penyimpanan terintegrasi", "Pasokan segar dan beku"].map((benefit) => (
+                <li key={benefit} className="flex items-center gap-2"><Check className="size-4 shrink-0 rounded-full bg-[#e31e24] p-0.5 text-white" />{benefit}</li>
               ))}
             </ul>
-            <Link href="/tentang-kami" className="group mt-8 inline-flex items-center gap-2 font-semibold text-[#e31e24] hover:text-[#c1151b]">
-              Kenali Alfar Butcher <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+            <Link href="/tentang-kami" className="group mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#e31e24] hover:text-[#c1151b]">
+              Tentang Alfar <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
             </Link>
           </Reveal>
         </div>
       </section>
 
-      <section aria-label="Kapasitas dan standar produksi" className="bg-[#1b3b4b] text-white">
-        <StaggerGroup className={`${container} grid grid-cols-2 gap-y-8 py-10 sm:py-14 lg:grid-cols-4`}>
-          {STATS.map((stat, index) => (
-            <StaggerItem key={stat.label} className={`px-4 sm:px-6 ${index === 1 || index === 3 ? "border-l border-white/15" : ""} ${index === 2 ? "lg:border-l lg:border-white/15" : ""}`}>
-              <p className="font-display text-[30px] font-extrabold tracking-tight tabular-nums sm:text-4xl lg:text-[42px]">{stat.value}</p>
-              <p className="mt-2 text-xs text-white/75 sm:text-sm">{stat.label}</p>
+      <section aria-label="Kapasitas dan standar produksi" className={`${container} py-3 sm:py-5`}>
+        <StaggerGroup className="grid grid-cols-2 gap-y-6 rounded-[24px] bg-[#1b3b4b]/7 px-3 py-6 sm:px-5 sm:py-7 lg:grid-cols-4">
+          {STATS.map(({ icon: Icon, value, label }, index) => (
+            <StaggerItem key={label} className={`flex items-center justify-center gap-3 px-2 sm:gap-4 ${index % 2 === 1 ? "border-l border-[#1b3b4b]/18" : ""} ${index === 2 ? "lg:border-l lg:border-[#1b3b4b]/18" : ""}`}>
+              <Icon className="hidden size-7 shrink-0 text-[#e31e24] sm:block" strokeWidth={1.8} />
+              <div>
+                <p className="font-display text-2xl font-extrabold tracking-tight tabular-nums sm:text-3xl">{value}</p>
+                <p className="mt-1 text-xs text-[#1b3b4b]/85">{label}</p>
+              </div>
             </StaggerItem>
           ))}
         </StaggerGroup>
       </section>
 
-      <section className="bg-[#f8f7f4] py-16 sm:py-24 lg:py-28">
-        <div className={container}>
-          <Reveal className="mb-9 flex flex-wrap items-end justify-between gap-5">
-            <div className="max-w-xl">
-              <p className={eyebrow}>Katalog Utama</p>
-              <h2 className={`mt-3 ${heading}`}>Produk pilihan untuk setiap kebutuhan.</h2>
-              <p className="mt-4 text-base text-[#1b3b4b]/80">Jelajahi berbagai pilihan potongan segar, beku, dan olahan ayam.</p>
-            </div>
-            <Link href="/produk" className={secondaryButton}>Semua {siteConfig.stats.activeSkus} <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" /></Link>
+      <section className={`${container} py-10 sm:py-14`}>
+        <div className="grid items-center gap-7 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
+          <Reveal>
+            <p className={eyebrow}>Produk Unggulan</p>
+            <h2 className={`mt-3 ${heading}`}>Produk pilihan untuk setiap kebutuhan.</h2>
+            <p className="mt-3 max-w-md leading-relaxed text-[#1b3b4b]/85">Temukan beragam potongan ayam segar, beku, dan olahan siap masak.</p>
+            <Link href="/produk" className={`${primaryButton} mt-5`}>Lihat Semua Produk <ArrowRight className="size-4" /></Link>
           </Reveal>
-          <StaggerGroup className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+          <StaggerGroup className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             {PRODUCTS.map((product) => (
-              <StaggerItem key={product.title} className="h-full">
-                <Link href="/produk" className="group flex h-full flex-col overflow-hidden rounded-[24px] border border-[#1b3b4b]/10 bg-white transition duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-[#1b3b4b]/10 focus-visible:outline-2 focus-visible:outline-[#e31e24]">
-                  <div className="relative overflow-hidden bg-white">
-                    <img src={product.image} alt={product.title} loading="lazy" className="mx-auto h-52 w-full object-contain transition-transform duration-500 group-hover:scale-105 sm:h-56" />
-                    <span className="absolute left-4 top-4 rounded-full bg-[#f8f7f4] px-3 py-1 text-xs font-semibold text-[#1b3b4b]">{product.category}</span>
-                  </div>
-                  <div className="flex flex-1 items-center justify-between gap-3 border-t border-[#1b3b4b]/8 px-5 py-5">
-                    <div>
-                      <h3 className="font-display text-lg font-extrabold">{product.title}</h3>
-                      <p className="mt-1 text-sm text-[#1b3b4b]/75">{product.description}</p>
-                    </div>
-                    <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-[#1b3b4b]/15 transition group-hover:border-[#e31e24] group-hover:bg-[#e31e24] group-hover:text-white"><ArrowUpRight className="size-4" /></span>
+              <StaggerItem key={product.title}>
+                <Link href="/produk" className="group flex h-full flex-col items-start rounded-2xl border border-[#1b3b4b]/10 bg-white p-3 shadow-sm shadow-[#1b3b4b]/5 transition hover:-translate-y-1 hover:border-[#e31e24]/40 hover:shadow-md">
+                  <img src={product.image} alt="" loading="lazy" className="h-20 w-full rounded-lg object-contain transition-transform duration-300 group-hover:scale-105 sm:h-24" />
+                  <div className="mt-2 flex w-full flex-1 items-center justify-between gap-2">
+                    <h3 className="text-xs font-semibold sm:text-sm">{product.title}</h3>
+                    <ArrowUpRight className="size-3.5 shrink-0 text-[#e31e24]" />
                   </div>
                 </Link>
               </StaggerItem>
@@ -181,37 +164,35 @@ export function HomeClient() {
         </div>
       </section>
 
-      <section className={`${container} py-16 sm:py-24`}>
-        <Reveal className="relative overflow-hidden rounded-[30px] bg-[#0d1f2a] px-6 py-9 text-white sm:p-12 lg:p-14">
-          <div aria-hidden="true" className="bg-cold-grid pointer-events-none absolute inset-0 opacity-55" />
-          <div className="relative grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-white/70">Kemitraan & Fasilitas</p>
-              <h2 className={`mt-4 ${heading}`}>Pasokan andal untuk setiap langkah bisnis Anda.</h2>
-              <p className="mt-5 max-w-md leading-relaxed text-white/75">Temukan solusi pasokan B2B yang sesuai dengan kebutuhan Anda atau jelajahi alur produksi kami melalui tur pabrik 3D.</p>
-              <div className="mt-7 flex flex-wrap gap-3">
-                <a href={buildWhatsappUrl("Halo Alfar Butcher, saya ingin konsultasi pasokan B2B.")} target="_blank" rel="noopener noreferrer" className={primaryButton}>Sales B2B <ArrowUpRight className="size-4" /></a>
-                <a href={siteConfig.plant3dUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-3.5 text-sm font-semibold transition hover:bg-white/10"><Box className="size-4" /> Tur Pabrik 3D <ArrowUpRight className="size-4" /></a>
+      <section className={`${container} pb-10 sm:pb-14`}>
+        <Reveal className="relative overflow-hidden rounded-[24px] bg-gradient-to-br from-[#0d1f2a] to-[#1b3b4b] px-6 pt-8 text-white sm:px-9 sm:pt-9 lg:py-10">
+          <div aria-hidden="true" className="bg-cold-grid pointer-events-none absolute inset-0 opacity-35" />
+          <div className="relative grid items-center gap-7 lg:grid-cols-[1fr_0.95fr] lg:gap-12">
+            <div className="relative z-10">
+              <h2 className={heading}>Siap memenuhi kebutuhan bisnis Anda?</h2>
+              <p className="mt-3 text-sm leading-relaxed text-white/80 sm:text-base">Konsultasikan pasokan B2B Anda bersama Alfar Butcher.</p>
+              <div className="mt-5 flex flex-wrap gap-2">
+                <a href={buildWhatsappUrl("Halo Alfar Butcher, saya ingin konsultasi pasokan B2B.")} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-2xl bg-white px-5 py-3 text-sm font-bold text-[#111d24] transition hover:bg-[#f8f7f4]">Sales B2B <ArrowUpRight className="size-4" /></a>
+                <a href={siteConfig.plant3dUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-2xl border border-white/30 px-5 py-3 text-sm font-semibold transition hover:bg-white/10">Tur Pabrik 3D <ArrowUpRight className="size-4" /></a>
               </div>
-              <a href={siteConfig.foodmart.linktreeUrl} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 text-sm text-white/75 transition hover:text-white"><Store className="size-4" /> Belanja eceran di Alfar Foodmart <ArrowUpRight className="size-3.5" /></a>
+              <a href={siteConfig.foodmart.linktreeUrl} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 text-xs text-white/75 transition hover:text-white"><Store className="size-4" /> Alfar Foodmart <ArrowUpRight className="size-3.5" /></a>
+              <Link href="/fasilitas-produksi" className="ml-4 inline-flex items-center gap-1.5 text-xs text-white/75 transition hover:text-white">Lihat fasilitas produksi <ArrowRight className="size-3.5" /></Link>
             </div>
-            <div className="rounded-[22px] border border-white/15 bg-white/8 p-3 sm:p-5">
-              <div className="rounded-2xl bg-white p-4 text-[#111d24] sm:p-6">
-                <div className="flex items-center gap-3 border-b border-[#1b3b4b]/10 pb-4">
-                  <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-[#f8f7f4] text-[#e31e24]"><Factory className="size-5" /></div>
-                  <div><p className="font-display font-extrabold">Alur Produksi</p><p className="text-xs text-[#1b3b4b]/75">Ringkasan fasilitas Alfar Butcher</p></div>
-                </div>
-                <div className="mt-4 space-y-2.5">
-                  {PROCESS.map(({ icon: Icon, title, label }) => (
-                    <div key={title} className="flex items-center gap-3 rounded-xl bg-[#f8f7f4] p-3">
-                      <Icon className="size-5 shrink-0 text-[#1b3b4b]" strokeWidth={1.8} />
-                      <span className="flex-1 text-xs font-semibold sm:text-sm">{title}</span>
-                      <span className="shrink-0 text-xs font-bold tabular-nums text-[#e31e24] sm:text-sm">{label}</span>
-                    </div>
-                  ))}
-                </div>
-                <Link href="/fasilitas-produksi" className="mt-5 flex items-center justify-between text-sm font-semibold text-[#1b3b4b] hover:text-[#e31e24]">Lihat fasilitas produksi <ArrowRight className="size-4" /></Link>
+            <div className="relative -mb-12 rotate-[-5deg] rounded-[22px] border-4 border-white/20 bg-white p-4 text-[#111d24] shadow-2xl lg:mb-[-78px] lg:mt-[-8px] sm:p-5">
+              <div className="flex items-center gap-2 border-b border-[#1b3b4b]/10 pb-3">
+                <img src="/images/logos/logo-circle-duotone.png" alt="" className="size-8 object-contain" />
+                <p className="font-display text-sm font-extrabold">Alur Produksi Alfar Butcher</p>
               </div>
+              <div className="mt-3 grid grid-cols-2 gap-2">
+                {PROCESS.map(({ icon: Icon, title, label }) => (
+                  <div key={title} className="rounded-xl bg-[#f8f7f4] p-3">
+                    <Icon className="size-4 text-[#e31e24]" />
+                    <p className="mt-2 font-display text-lg font-extrabold tabular-nums">{label}</p>
+                    <p className="mt-0.5 text-[11px] text-[#1b3b4b]/80">{title}</p>
+                  </div>
+                ))}
+              </div>
+              <div aria-hidden="true" className="h-12 lg:h-20" />
             </div>
           </div>
         </Reveal>

@@ -2,165 +2,47 @@ import { ArrowUpRight, Mail, MapPin, Phone, Store } from "lucide-react";
 import Link from "next/link";
 import { buildWhatsappUrl, siteConfig } from "@/data/siteConfig";
 
+const NAV_LINKS = [
+  { href: "/", label: "Beranda" },
+  { href: "/tentang-kami", label: "Tentang Kami" },
+  { href: "/produk", label: "Katalog Produk" },
+  { href: "/fasilitas-produksi", label: "Fasilitas & Cold Chain" },
+  { href: "/kemitraan", label: "Kemitraan B2B" },
+];
+
 export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative overflow-hidden bg-[#0d1f2a] text-white">
-
-      <div className="relative mx-auto max-w-7xl px-5 pt-14 pb-8 sm:px-8 sm:pt-18 lg:px-10">
-        <div className="grid gap-10 border-b border-white/15 pb-12 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
-          {/* Brand Column */}
-          <div className="lg:col-span-4 space-y-5">
-            <div className="flex items-center gap-3">
-              <img
-                src="/images/logos/logo-square-red.png"
-                alt="Alfar Butcher"
-                className="h-12 w-auto rounded-lg"
-              />
-              <div>
-                <p className="font-display text-lg font-extrabold tracking-tight">
-                  ALFAR <span className="text-[#e31e24]">BUTCHER</span>
-                </p>
-                <p className="text-xs text-white/60">
-                  {siteConfig.tagline}
-                </p>
-              </div>
-            </div>
-            <p className="text-sm leading-relaxed text-white/70 max-w-sm">
-              Pabrik pengolahan dan pemotongan daging ayam segar/beku berbasis
-              rantai dingin di{" "}
-              <strong className="text-white">{siteConfig.locationShort}</strong>
-              , melayani pasokan presisi untuk Modern Trade, HoReCa, Katering,
-              dan ekosistem ritel {siteConfig.foodmart.name}.
-            </p>
-            <div className="flex flex-wrap gap-2.5">
-              <a
-                href={siteConfig.plant3dUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/8 px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-white/14"
-              >
-                <span>Tur Pabrik 3D</span>
-                <ArrowUpRight className="h-3.5 w-3.5 text-[#e31e24]" />
-              </a>
-              <a
-                href={siteConfig.foodmart.linktreeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/8 px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-white/14"
-              >
-                <Store className="h-3.5 w-3.5 text-white/75" />
-                <span>{siteConfig.foodmart.name}</span>
-              </a>
+    <footer className="border-t border-[#1b3b4b]/10 bg-white text-[#111d24]">
+      <div className="mx-auto max-w-7xl px-5 py-7 sm:px-8 lg:px-10">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex items-center gap-2.5">
+            <img src="/images/logos/logo-square-red.png" alt="Alfar Butcher" className="size-11 shrink-0 rounded-lg object-contain" />
+            <div>
+              <p className="font-display text-sm font-extrabold">ALFAR <span className="text-[#e31e24]">BUTCHER</span></p>
+              <p className="mt-1 text-xs text-[#1b3b4b]/75">Soreang, Bandung</p>
             </div>
           </div>
-
-          {/* Navigation */}
-          <div className="lg:col-span-2 space-y-3.5">
-            <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-white/65">
-              Perusahaan
-            </h3>
-            <ul className="space-y-2.5 text-sm text-white/75">
-              <li>
-                <Link href="/" className="hover:text-white transition">
-                  Beranda
-                </Link>
-              </li>
-              <li>
-                <Link href="/tentang-kami" className="hover:text-white transition">
-                  Tentang Kami
-                </Link>
-              </li>
-              <li>
-                <Link href="/produk" className="hover:text-white transition">
-                  Katalog Produk
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/fasilitas-produksi"
-                  className="hover:text-white transition"
-                >
-                  Fasilitas &amp; Cold Chain
-                </Link>
-              </li>
-              <li>
-                <Link href="/kemitraan" className="hover:text-white transition">
-                  Kemitraan B2B
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Layanan */}
-          <div className="lg:col-span-3 space-y-3.5">
-            <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-white/65">
-              Solusi Pasokan
-            </h3>
-            <ul className="space-y-2.5 text-sm text-white/75">
-              <li>Boneless Dada &amp; Paha (BSB / BSL)</li>
-              <li>Karkas &amp; Ayam Potong 8 / 10</li>
-              <li>Parting Sayap, Middle Wing &amp; Ceker</li>
-              <li>Daging Giling &amp; Marinasi Siap Masak</li>
-              <li>Custom Cut &amp; Maklon HoReCa</li>
-            </ul>
-          </div>
-
-          {/* Contact */}
-          <div className="lg:col-span-3 space-y-3.5">
-            <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-white/65">
-              Kontak Pabrik
-            </h3>
-            <ul className="space-y-3 text-sm text-white/75">
-              <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#e31e24]" />
-                <span>{siteConfig.addressFull}</span>
-              </li>
-              <li className="flex items-center gap-2.5">
-                <Phone className="h-4 w-4 shrink-0 text-[#e31e24]" />
-                <a
-                  href={buildWhatsappUrl(
-                    "Halo Alfar Butcher, saya ingin menanyakan suplai daging ayam B2B.",
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-white transition"
-                >
-                  {siteConfig.whatsappDisplay}
-                </a>
-              </li>
-              <li className="flex items-center gap-2.5">
-                <Mail className="h-4 w-4 shrink-0 text-[#e31e24]" />
-                <a
-                  href={`mailto:${siteConfig.email}`}
-                  className="hover:text-white transition"
-                >
-                  {siteConfig.email}
-                </a>
-              </li>
-            </ul>
+          <nav aria-label="Navigasi footer" className="flex flex-wrap gap-x-5 gap-y-3 text-xs font-medium text-[#1b3b4b]">
+            {NAV_LINKS.map((item) => (
+              <Link key={item.href} href={item.href} className="transition hover:text-[#e31e24]">{item.label}</Link>
+            ))}
+          </nav>
+          <div className="flex items-center gap-3">
+            <a aria-label="Email Alfar Butcher" href={`mailto:${siteConfig.email}`} className="rounded-full p-2 text-[#1b3b4b] transition hover:bg-[#e31e24]/8 hover:text-[#e31e24]"><Mail className="size-4" /></a>
+            <a aria-label="WhatsApp Sales B2B" href={buildWhatsappUrl("Halo Alfar Butcher, saya ingin menanyakan suplai daging ayam B2B.")} target="_blank" rel="noopener noreferrer" className="rounded-full p-2 text-[#1b3b4b] transition hover:bg-[#e31e24]/8 hover:text-[#e31e24]"><Phone className="size-4" /></a>
+            <a aria-label="Alfar Foodmart" href={siteConfig.foodmart.linktreeUrl} target="_blank" rel="noopener noreferrer" className="rounded-full p-2 text-[#1b3b4b] transition hover:bg-[#e31e24]/8 hover:text-[#e31e24]"><Store className="size-4" /></a>
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-xs text-white/65">
-          <p>
-            © {year} {siteConfig.brandName} · {siteConfig.locationShort}. All
-            rights reserved.
-          </p>
-          <div className="flex items-center gap-4">
-            <a
-              href={siteConfig.erpUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-white/80 transition"
-            >
-              Portal Internal ERP
-            </a>
-            <span>·</span>
-            <Link href="/kontak" className="hover:text-white/80 transition">
-              Hubungi Sales B2B
-            </Link>
+        <div className="mt-6 flex flex-col gap-3 border-t border-[#1b3b4b]/10 pt-5 text-xs text-[#1b3b4b]/75 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+          <p>© {year} Alfar Butcher. All rights reserved.</p>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <a href={siteConfig.googleMapsUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 transition hover:text-[#e31e24]"><MapPin className="size-3.5" /> Lokasi</a>
+            <a href={siteConfig.plant3dUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 transition hover:text-[#e31e24]">Tur Pabrik 3D <ArrowUpRight className="size-3" /></a>
+            <a href={siteConfig.erpUrl} target="_blank" rel="noopener noreferrer" className="transition hover:text-[#e31e24]">Portal Internal ERP</a>
+            <Link href="/kontak" className="transition hover:text-[#e31e24]">Hubungi Sales B2B</Link>
           </div>
         </div>
       </div>

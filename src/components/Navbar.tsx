@@ -94,10 +94,10 @@ export function Navbar() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`relative rounded-full px-3.5 py-1.5 text-[13.5px] font-medium transition-colors ${
+                  className={`relative px-3.5 py-2 text-[13.5px] font-medium transition-colors ${
                     active
                       ? isLightMode
-                        ? "text-[#111d24]"
+                        ? "text-[#e31e24]"
                         : "text-white"
                       : isLightMode
                         ? "text-[#1b3b4b]/75 hover:text-[#111d24]"
@@ -108,10 +108,10 @@ export function Navbar() {
                     <motion.span
                       layoutId="nav-active-pill"
                       transition={SPRING_SNAPPY}
-                      className={`absolute inset-0 -z-10 rounded-full ${
+                      className={`absolute inset-x-3.5 bottom-0 h-0.5 rounded-full ${
                         isLightMode
-                          ? "bg-[#1b3b4b]/[0.08] border border-[#1b3b4b]/10"
-                          : "bg-white/14 border border-white/15"
+                          ? "bg-[#e31e24]"
+                          : "bg-white"
                       }`}
                     />
                   )}

@@ -109,3 +109,33 @@ body {
     animation: softPulse 2.4s ease-in-out infinite;
   }
 }
+
+/* Curved diagonal cutouts for the landing-page photography. */
+.landing-hero-visual {
+  border-radius: 26px;
+  overflow: hidden;
+}
+
+.landing-hero-corner {
+  clip-path: polygon(100% 72%, 100% 100%, 80% 100%);
+}
+
+.landing-about-photo {
+  clip-path: url(#landing-about-shape);
+}
+
+@media (min-width: 1024px) {
+  .landing-hero-visual {
+    border-radius: 0;
+    overflow: visible;
+  }
+
+  .landing-hero-ribbon {
+    clip-path: url(#landing-hero-shape);
+    transform: translateX(-7%) scaleX(1.04);
+  }
+
+  .landing-hero-photo {
+    clip-path: url(#landing-hero-shape);
+  }
+}
