@@ -25,11 +25,12 @@ export function Navbar() {
   const hasDarkHero = pathname === "/fasilitas-produksi";
 
   useMotionValueEvent(scrollY, "change", (latest) => {
-    setScrolled(latest > 36);
+    setScrolled(latest > 12);
   });
 
   useEffect(() => {
     setMobileOpen(false);
+    setScrolled(window.scrollY > 12);
   }, [pathname]);
 
   const isLightMode = scrolled || !hasDarkHero;
@@ -41,12 +42,10 @@ export function Navbar() {
           aria-label="Navigasi Utama"
           layout
           transition={SPRING_SNAPPY}
-          className={`pointer-events-auto mx-auto flex items-center justify-between transition-colors duration-300 ${
+          className={`pointer-events-auto mx-auto flex items-center justify-between transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300 ${
             scrolled
-              ? "glass-pill max-w-4xl rounded-full px-3 py-2 sm:px-4"
-              : hasDarkHero
-                ? "max-w-7xl rounded-2xl bg-transparent px-1 py-2.5"
-                : "max-w-7xl rounded-2xl bg-white/80 backdrop-blur-md border border-[#1b3b4b]/10 px-4 py-2.5"
+              ? "glass-pill max-w-6xl rounded-full px-3 py-2 sm:px-5"
+              : "max-w-7xl rounded-full border border-transparent bg-transparent px-3 py-2.5 sm:px-5"
           }`}
         >
           {/* Brand Logo */}
@@ -84,7 +83,7 @@ export function Navbar() {
           </Link>
 
           {/* Desktop Center Nav with Spring Sliding Indicator */}
-          <div className="hidden md:flex items-center gap-1">
+          <div className="hidden lg:flex items-center gap-1">
             {NAV_LINKS.map((item) => {
               const active =
                 item.href === "/"
@@ -137,7 +136,7 @@ export function Navbar() {
               aria-label={mobileOpen ? "Tutup menu" : "Buka menu"}
               aria-expanded={mobileOpen}
               onClick={() => setMobileOpen((v) => !v)}
-              className={`inline-flex h-9 w-9 items-center justify-center rounded-full md:hidden transition-colors ${
+              className={`inline-flex h-9 w-9 items-center justify-center rounded-full lg:hidden transition-colors ${
                 isLightMode
                   ? "bg-[#1b3b4b]/8 text-[#111d24]"
                   : "bg-white/12 text-white"
@@ -160,7 +159,7 @@ export function Navbar() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -10, scale: 0.98 }}
               transition={SPRING_SNAPPY}
-              className="pointer-events-auto glass-pill mt-2.5 overflow-hidden rounded-3xl p-3 md:hidden"
+              className="pointer-events-auto glass-pill mt-2.5 overflow-hidden rounded-3xl p-3 lg:hidden"
             >
               <div className="flex flex-col gap-1">
                 {NAV_LINKS.map((item) => {

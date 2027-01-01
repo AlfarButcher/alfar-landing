@@ -7,14 +7,9 @@ export function Footer() {
 
   return (
     <footer className="relative overflow-hidden bg-[#0d1f2a] text-white">
-      <div className="bg-cold-grid pointer-events-none absolute inset-0 opacity-40" />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-40 right-0 h-96 w-96 rounded-full bg-[#e31e24]/15 blur-3xl"
-      />
 
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-16 pb-10">
-        <div className="grid gap-12 lg:grid-cols-12 pb-14 border-b border-white/10">
+      <div className="relative mx-auto max-w-7xl px-5 pt-14 pb-8 sm:px-8 sm:pt-18 lg:px-10">
+        <div className="grid gap-10 border-b border-white/15 pb-12 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-5">
             <div className="flex items-center gap-3">
@@ -63,7 +58,7 @@ export function Footer() {
 
           {/* Navigation */}
           <div className="lg:col-span-2 space-y-3.5">
-            <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-white/50">
+            <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-white/65">
               Perusahaan
             </h3>
             <ul className="space-y-2.5 text-sm text-white/75">
@@ -100,7 +95,7 @@ export function Footer() {
 
           {/* Layanan */}
           <div className="lg:col-span-3 space-y-3.5">
-            <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-white/50">
+            <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-white/65">
               Solusi Pasokan
             </h3>
             <ul className="space-y-2.5 text-sm text-white/75">
@@ -114,7 +109,7 @@ export function Footer() {
 
           {/* Contact */}
           <div className="lg:col-span-3 space-y-3.5">
-            <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-white/50">
+            <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-white/65">
               Kontak Pabrik
             </h3>
             <ul className="space-y-3 text-sm text-white/75">
@@ -148,7 +143,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-xs text-white/50">
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-xs text-white/65">
           <p>
             © {year} {siteConfig.brandName} · {siteConfig.locationShort}. All
             rights reserved.
