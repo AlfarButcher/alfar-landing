@@ -21,9 +21,6 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  // Dark hero only on /fasilitas-produksi; Beranda & inner pages have clean bright white canvas
-  const hasDarkHero = pathname === "/fasilitas-produksi";
-
   useMotionValueEvent(scrollY, "change", (latest) => {
     setScrolled(latest > 12);
   });
@@ -32,8 +29,6 @@ export function Navbar() {
     setMobileOpen(false);
     setScrolled(window.scrollY > 12);
   }, [pathname]);
-
-  const isLightMode = scrolled || !hasDarkHero;
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 pointer-events-none">
@@ -54,11 +49,7 @@ export function Navbar() {
             className="flex items-center gap-2.5 rounded-full pr-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e31e24]"
           >
             <img
-              src={
-                isLightMode
-                  ? "/images/logos/logo-circle-duotone.png"
-                  : "/images/logos/logo-circle-red.png"
-              }
+              src="/images/logos/logo-circle-duotone.png"
               alt="Logo Alfar Butcher"
               className={`transition-all duration-300 ${
                 scrolled ? "h-9 w-9" : "h-10 w-10"
@@ -66,16 +57,12 @@ export function Navbar() {
             />
             <div className="flex flex-col leading-none">
               <span
-                className={`font-display text-[15px] font-extrabold tracking-tight transition-colors ${
-                  isLightMode ? "text-[#111d24]" : "text-white"
-                }`}
+                className="font-display text-[15px] font-extrabold tracking-tight text-[#111d24]"
               >
                 ALFAR <span className="text-[#e31e24]">BUTCHER</span>
               </span>
               <span
-                className={`text-[10px] font-medium tracking-[0.14em] uppercase mt-0.5 transition-colors ${
-                  isLightMode ? "text-[#1b3b4b]/65" : "text-white/60"
-                }`}
+                className="mt-0.5 text-[10px] font-medium uppercase tracking-[0.14em] text-[#1b3b4b]/65"
               >
                 Soreang · Bandung
               </span>
@@ -96,23 +83,15 @@ export function Navbar() {
                   href={item.href}
                   className={`relative px-3.5 py-2 text-[13.5px] font-medium transition-colors ${
                     active
-                      ? isLightMode
-                        ? "text-[#e31e24]"
-                        : "text-white"
-                      : isLightMode
-                        ? "text-[#1b3b4b]/75 hover:text-[#111d24]"
-                        : "text-white/70 hover:text-white"
+                      ? "text-[#e31e24]"
+                      : "text-[#1b3b4b]/75 hover:text-[#111d24]"
                   }`}
                 >
                   {active && (
                     <motion.span
                       layoutId="nav-active-pill"
                       transition={SPRING_SNAPPY}
-                      className={`absolute inset-x-3.5 bottom-0 h-0.5 rounded-full ${
-                        isLightMode
-                          ? "bg-[#e31e24]"
-                          : "bg-white"
-                      }`}
+                      className="absolute inset-x-3.5 bottom-0 h-0.5 rounded-full bg-[#e31e24]"
                     />
                   )}
                   {item.label}
@@ -136,11 +115,7 @@ export function Navbar() {
               aria-label={mobileOpen ? "Tutup menu" : "Buka menu"}
               aria-expanded={mobileOpen}
               onClick={() => setMobileOpen((v) => !v)}
-              className={`inline-flex h-9 w-9 items-center justify-center rounded-full lg:hidden transition-colors ${
-                isLightMode
-                  ? "bg-[#1b3b4b]/8 text-[#111d24]"
-                  : "bg-white/12 text-white"
-              }`}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#1b3b4b]/8 text-[#111d24] lg:hidden"
             >
               {mobileOpen ? (
                 <X className="h-4 w-4" />

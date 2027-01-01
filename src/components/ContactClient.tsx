@@ -38,37 +38,31 @@ export function ContactClient() {
   }
 
   return (
-    <div className="bg-[#f8f7f4] pt-28 pb-24">
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Reveal className="max-w-2xl">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#e31e24]">
-            Hubungi Alfar Butcher
-          </p>
-          <h1 className="mt-2 font-display text-4xl font-extrabold tracking-tight text-[#111d24] sm:text-5xl">
-            Ajukan Permintaan Penawaran{" "}
-            <span className="font-editorial italic font-normal text-[#1b3b4b]">
-              (RFQ B2B).
-            </span>
-          </h1>
-          <p className="mt-3 text-sm leading-relaxed text-[#1b3b4b]/80 sm:text-base">
-            Isi kebutuhan produk dan estimasi volume Anda — formulir akan
-            langsung terhubung ke tim Sales B2B kami di Soreang, Kabupaten
-            Bandung.
-          </p>
-        </Reveal>
+    <div className="inner-page">
+      <section className="inner-hero">
+        <div className="inner-container grid gap-6 lg:grid-cols-[.9fr_1.1fr] lg:items-start lg:gap-12">
+          <Reveal className="max-w-xl lg:pt-4">
+            <p className="inner-eyebrow">Hubungi Alfar Butcher</p>
+            <h1 className="inner-title mt-4">Mulai kebutuhan pasokan Anda<span className="text-[#e31e24]">.</span></h1>
+            <p className="mt-4 text-base leading-relaxed text-[#1b3b4b]/85">Isi kebutuhan produk dan estimasi volume. Tim Sales B2B kami siap membantu melalui WhatsApp.</p>
+            <div className="mt-6 flex items-center gap-3">
+              <div className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-[#e31e24]/8 text-[#e31e24]"><Phone className="size-5" /></div>
+              <div><p className="text-xs text-[#1b3b4b]/75">Sales B2B</p><p className="font-display font-bold">{siteConfig.whatsappDisplay}</p></div>
+            </div>
+          </Reveal>
 
-        <div className="mt-12 grid gap-8 lg:grid-cols-12">
           {/* Form */}
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:row-span-2">
             <form
               onSubmit={handleSubmit}
-              className="rounded-3xl border border-[#1b3b4b]/10 bg-white p-6 sm:p-8 shadow-sm space-y-5"
+              className="space-y-5 rounded-[28px] border border-[#1b3b4b]/10 bg-white p-5 shadow-sm sm:p-8"
             >
+              <div className="border-b border-[#1b3b4b]/10 pb-4"><h2 className="font-display text-xl font-extrabold">Permintaan penawaran B2B</h2><p className="mt-1 text-xs text-[#1b3b4b]/75">Lengkapi informasi berikut.</p></div>
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label
                     htmlFor="rfq-name"
-                    className="block text-xs font-bold uppercase tracking-wider text-[#1b3b4b]"
+                    className="block text-sm font-semibold text-[#1b3b4b]"
                   >
                     Nama Lengkap *
                   </label>
@@ -81,13 +75,13 @@ export function ContactClient() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Contoh: Budi Santoso"
-                    className="mt-1.5 w-full rounded-2xl border border-[#1b3b4b]/15 bg-[#f8f7f4] px-4 py-3 text-sm text-[#111d24] focus:border-[#e31e24] focus:bg-white focus:outline-none"
+                    className="mt-1.5 w-full rounded-xl border border-[#1b3b4b]/15 bg-[#f8f7f4]/70 px-4 py-3 text-sm text-[#111d24] focus:border-[#e31e24] focus:bg-white focus:outline-none"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="rfq-company"
-                    className="block text-xs font-bold uppercase tracking-wider text-[#1b3b4b]"
+                    className="block text-sm font-semibold text-[#1b3b4b]"
                   >
                     Nama Usaha / Perusahaan
                   </label>
@@ -99,7 +93,7 @@ export function ContactClient() {
                     value={company}
                     onChange={(e) => setCompany(e.target.value)}
                     placeholder="Restoran / Katering / Retail"
-                    className="mt-1.5 w-full rounded-2xl border border-[#1b3b4b]/15 bg-[#f8f7f4] px-4 py-3 text-sm text-[#111d24] focus:border-[#e31e24] focus:bg-white focus:outline-none"
+                    className="mt-1.5 w-full rounded-xl border border-[#1b3b4b]/15 bg-[#f8f7f4]/70 px-4 py-3 text-sm text-[#111d24] focus:border-[#e31e24] focus:bg-white focus:outline-none"
                   />
                 </div>
               </div>
@@ -108,7 +102,7 @@ export function ContactClient() {
                 <div>
                   <label
                     htmlFor="rfq-phone"
-                    className="block text-xs font-bold uppercase tracking-wider text-[#1b3b4b]"
+                    className="block text-sm font-semibold text-[#1b3b4b]"
                   >
                     Nomor WhatsApp *
                   </label>
@@ -121,13 +115,13 @@ export function ContactClient() {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="0812-xxxx-xxxx"
-                    className="mt-1.5 w-full rounded-2xl border border-[#1b3b4b]/15 bg-[#f8f7f4] px-4 py-3 text-sm text-[#111d24] focus:border-[#e31e24] focus:bg-white focus:outline-none"
+                    className="mt-1.5 w-full rounded-xl border border-[#1b3b4b]/15 bg-[#f8f7f4]/70 px-4 py-3 text-sm text-[#111d24] focus:border-[#e31e24] focus:bg-white focus:outline-none"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="rfq-segment"
-                    className="block text-xs font-bold uppercase tracking-wider text-[#1b3b4b]"
+                    className="block text-sm font-semibold text-[#1b3b4b]"
                   >
                     Segmen Bisnis
                   </label>
@@ -135,7 +129,7 @@ export function ContactClient() {
                     id="rfq-segment"
                     value={segment}
                     onChange={(e) => setSegment(e.target.value)}
-                    className="mt-1.5 w-full rounded-2xl border border-[#1b3b4b]/15 bg-[#f8f7f4] px-4 py-3 text-sm text-[#111d24] focus:border-[#e31e24] focus:bg-white focus:outline-none"
+                    className="mt-1.5 w-full rounded-xl border border-[#1b3b4b]/15 bg-[#f8f7f4]/70 px-4 py-3 text-sm text-[#111d24] focus:border-[#e31e24] focus:bg-white focus:outline-none"
                   >
                     <option>HoReCa (Hotel / Resto / Cafe)</option>
                     <option>Modern Trade / Q-Commerce</option>
@@ -149,7 +143,7 @@ export function ContactClient() {
               <div>
                 <label
                   htmlFor="rfq-needs"
-                  className="block text-xs font-bold uppercase tracking-wider text-[#1b3b4b]"
+                  className="block text-sm font-semibold text-[#1b3b4b]"
                 >
                   Produk &amp; Estimasi Kebutuhan *
                 </label>
@@ -160,13 +154,13 @@ export function ContactClient() {
                   value={needs}
                   onChange={(e) => setNeeds(e.target.value)}
                   placeholder="Contoh: BSB 500gr 200 pack/minggu, Middle Wing 100 kg/minggu, kirim ke Bandung Kota..."
-                  className="mt-1.5 w-full rounded-2xl border border-[#1b3b4b]/15 bg-[#f8f7f4] px-4 py-3 text-sm text-[#111d24] focus:border-[#e31e24] focus:bg-white focus:outline-none"
+                  className="mt-1.5 w-full rounded-xl border border-[#1b3b4b]/15 bg-[#f8f7f4]/70 px-4 py-3 text-sm text-[#111d24] focus:border-[#e31e24] focus:bg-white focus:outline-none"
                 />
               </div>
 
               <button
                 type="submit"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#e31e24] px-6 py-3.5 text-sm font-semibold text-white shadow-md shadow-[#e31e24]/25 transition hover:bg-[#c1151b] sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#e31e24] px-6 py-3.5 text-sm font-semibold text-white shadow-md shadow-[#e31e24]/25 transition hover:bg-[#c1151b] sm:w-auto"
               >
                 <Send className="h-4 w-4" />
                 <span>Kirim Permintaan via WhatsApp</span>
@@ -185,8 +179,8 @@ export function ContactClient() {
           </div>
 
           {/* Info Column */}
-          <div className="lg:col-span-5 space-y-5">
-            <div className="rounded-3xl bg-[#1b3b4b] p-7 text-white space-y-5">
+          <div className="space-y-3 lg:col-start-1">
+            <div className="space-y-4 rounded-[24px] bg-[#1b3b4b] p-6 text-white">
               <h2 className="font-display text-xl font-extrabold">
                 Lokasi &amp; Kontak Pabrik
               </h2>
@@ -222,7 +216,7 @@ export function ContactClient() {
               </div>
             </div>
 
-            <div className="rounded-3xl border border-[#1b3b4b]/10 bg-white p-6 shadow-sm">
+            <div className="rounded-[24px] border border-[#1b3b4b]/10 bg-white p-5 shadow-sm">
               <div className="flex items-center gap-2 text-[#e31e24]">
                 <Store className="h-4 w-4" />
                 <span className="text-xs font-bold uppercase tracking-wider">
