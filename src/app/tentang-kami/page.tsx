@@ -2,7 +2,7 @@ import { ArrowRight, ArrowUpRight, Check, Cpu, Scale, ShieldCheck, Snowflake, St
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Reveal, StaggerGroup, StaggerItem } from "@/components/MotionPrimitives";
-import { PageVisual } from "@/components/PageVisual";
+import { PageHero, heroPrimary } from "@/components/PageHero";
 import { siteConfig } from "@/data/siteConfig";
 
 export const metadata: Metadata = {
@@ -20,18 +20,14 @@ const VALUES = [
 export default function TentangKamiPage() {
   return (
     <div className="inner-page">
-      <section className="inner-hero">
-        <div className="inner-container grid items-center gap-4 md:grid-cols-[1.4fr_.6fr] lg:gap-8">
-          <Reveal>
-            <h1 className="inner-title">Tentang <span className="brand-gradient-text">Alfar Butcher.</span></h1>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed sm:text-base text-[#1b3b4b]/85">Manufaktur daging ayam di Soreang, Bandung, dengan keahlian butcher, rantai dingin, dan produksi digital.</p>
-            <Link href="/fasilitas-produksi" className="mt-4 inline-flex items-center gap-2 rounded-xl brand-red px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#c1151b]">Lihat Fasilitas & Tur 3D <ArrowRight className="size-4" /></Link>
-          </Reveal>
-          <Reveal delay={0.08} className="hidden md:block">
-            <PageVisual id="about-page-shape" image="/images/landing/boneless-preparation.webp" alt="Persiapan daging ayam segar" />
-          </Reveal>
-        </div>
-      </section>
+      <PageHero
+        title={<>Tentang <span className="brand-gradient-text block">Alfar Butcher.</span></>}
+        description="Manufaktur daging ayam di Soreang, Bandung, dengan keahlian butcher, rantai dingin, dan produksi digital."
+        image="/images/landing/boneless-preparation.webp"
+        alt="Potongan dada dan paha ayam segar di meja persiapan"
+      >
+        <Link href="/fasilitas-produksi" className={heroPrimary}>Lihat Fasilitas & Tur 3D <ArrowRight className="size-4" /></Link>
+      </PageHero>
 
       <section className="inner-container pb-5 pt-2 sm:pb-6 sm:pt-3">
         <div className="grid gap-3 lg:grid-cols-[1.02fr_1fr]">

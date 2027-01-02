@@ -9,6 +9,7 @@ import {
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Reveal, StaggerGroup, StaggerItem } from "@/components/MotionPrimitives";
+import { PageHero, heroPrimary, heroSecondary } from "@/components/PageHero";
 import { buildWhatsappUrl } from "@/data/siteConfig";
 
 export const metadata: Metadata = {
@@ -81,28 +82,15 @@ const FAQS = [
 export default function KemitraanPage() {
   return (
     <div className="inner-page">
-      <section className="inner-hero">
-        <div className="inner-container grid items-center gap-4 md:grid-cols-[1.4fr_.6fr] lg:gap-8">
-          <Reveal>
-            <h1 className="inner-title">Kemitraan <span className="brand-gradient-text">B2B.</span></h1>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed sm:text-base text-[#1b3b4b]/85">Pasokan ayam sesuai spesifikasi dan jadwal restoran, katering, modern trade, serta distributor.</p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              <Link href="/kontak" className="inline-flex items-center gap-2 rounded-xl brand-red px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#c1151b]">Isi Form Penawaran <ArrowRight className="size-4" /></Link>
-              <a href={buildWhatsappUrl("Halo Alfar Butcher, saya ingin menanyakan kerja sama pasokan B2B.")} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl border border-[#1b3b4b]/20 px-4 py-2.5 text-sm font-semibold hover:border-[#e31e24] hover:text-[#e31e24]">WhatsApp Sales <ArrowUpRight className="size-4" /></a>
-            </div>
-          </Reveal>
-          <Reveal delay={0.08} className="hidden h-[136px] grid-cols-2 gap-2 md:grid lg:h-[158px]">
-            <div className="flex flex-col justify-between rounded-[22px] brand-dark p-4 text-white">
-              <Truck className="size-6" />
-              <div><p className="font-display text-lg font-extrabold leading-tight">Pasokan B2B</p><p className="mt-1 text-xs text-white/80">Terjadwal</p></div>
-            </div>
-            <div className="flex flex-col justify-between rounded-[22px] brand-wash p-4">
-              <ChefHat className="size-6 text-[#e31e24]" />
-              <div><p className="font-display text-lg font-extrabold leading-tight">Custom Cut</p><p className="mt-1 text-xs text-[#1b3b4b]/75">Sesuai spesifikasi</p></div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
+      <PageHero
+        title={<>Kemitraan <span className="brand-gradient-text">B2B.</span></>}
+        description="Pasokan ayam sesuai spesifikasi dan jadwal restoran, katering, modern trade, serta distributor."
+        image="/images/landing/cold-chain-partnership.webp"
+        alt="Gambaran persiapan distribusi produk dalam rantai dingin"
+      >
+        <Link href="/kontak" className={heroPrimary}>Isi Form Penawaran <ArrowRight className="size-4" /></Link>
+        <a href={buildWhatsappUrl("Halo Alfar Butcher, saya ingin menanyakan kerja sama pasokan B2B.")} target="_blank" rel="noopener noreferrer" className={heroSecondary}>WhatsApp Sales <ArrowUpRight className="size-4" /></a>
+      </PageHero>
 
       <section className="inner-container pb-5 pt-2 sm:pb-6 sm:pt-3">
         <Reveal className="mb-4 sm:mb-5"><h2 className="inner-heading">Solusi sesuai kebutuhan Anda.</h2></Reveal>

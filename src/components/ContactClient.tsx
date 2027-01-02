@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  ArrowDown,
   ArrowUpRight,
   CheckCircle2,
   Clock,
@@ -11,7 +12,7 @@ import {
   Store,
 } from "lucide-react";
 import { useState, type FormEvent } from "react";
-import { Reveal } from "@/components/MotionPrimitives";
+import { PageHero, heroPrimary, heroSecondary } from "@/components/PageHero";
 import { buildWhatsappUrl, siteConfig } from "@/data/siteConfig";
 
 export function ContactClient() {
@@ -40,23 +41,17 @@ export function ContactClient() {
 
   return (
     <div className="inner-page">
-      <section className="inner-hero">
-        <div className="inner-container">
-          <Reveal className="flex flex-col justify-between gap-3 md:flex-row md:items-center">
-            <div>
-              <h1 className="inner-title">Penawaran <span className="brand-gradient-text">B2B.</span></h1>
-              <p className="mt-3 text-sm leading-relaxed text-[#1b3b4b]/85 sm:text-base">Sampaikan produk dan estimasi volume. Tim Sales B2B siap membantu.</p>
-            </div>
-            <a href={salesWhatsappUrl} target="_blank" rel="noopener noreferrer" className="flex w-fit items-center gap-3 rounded-xl border border-[#1b3b4b]/10 bg-white px-3 py-2 shadow-sm transition hover:border-[#e31e24]/40">
-              <div className="flex size-9 shrink-0 items-center justify-center rounded-xl brand-icon"><Phone className="size-4" /></div>
-              <div><p className="text-xs text-[#1b3b4b]/75">Sales B2B</p><p className="font-display text-sm font-bold">{siteConfig.whatsappDisplay}</p></div>
-              <ArrowUpRight className="ml-2 size-4 text-[#e31e24]" />
-            </a>
-          </Reveal>
-        </div>
-      </section>
+      <PageHero
+        title={<>Penawaran <span className="brand-gradient-text">B2B.</span></>}
+        description="Sampaikan produk dan estimasi volume. Tim Sales B2B siap membantu."
+        image="/images/landing/business-consultation.webp"
+        alt="Gambaran diskusi kebutuhan pasokan bisnis"
+      >
+        <a href="#penawaran" className={heroPrimary}>Isi Form Penawaran <ArrowDown className="size-4" /></a>
+        <a href={salesWhatsappUrl} target="_blank" rel="noopener noreferrer" className={heroSecondary}><Phone className="size-4" /> WhatsApp Sales</a>
+      </PageHero>
 
-      <section className="inner-container pb-9 sm:pb-12">
+      <section id="penawaran" className="inner-container pb-9 sm:pb-12">
         <div className="grid gap-4 lg:grid-cols-[1.2fr_.8fr] lg:items-start">
           {/* Form */}
           <div className="min-w-0">

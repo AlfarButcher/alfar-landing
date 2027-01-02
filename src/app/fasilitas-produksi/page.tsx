@@ -2,7 +2,7 @@ import { ArrowUpRight, Box } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Reveal } from "@/components/MotionPrimitives";
-import { PageVisual } from "@/components/PageVisual";
+import { PageHero, heroPrimary, heroSecondary } from "@/components/PageHero";
 import { siteConfig } from "@/data/siteConfig";
 import { ProductionFlow } from "@/components/ProductionFlow";
 import { PRODUCTION_ZONES } from "@/data/production";
@@ -15,21 +15,15 @@ export const metadata: Metadata = {
 export default function FasilitasProduksiPage() {
   return (
     <div className="inner-page">
-      <section className="inner-hero">
-        <div className="inner-container grid items-center gap-4 md:grid-cols-[1.4fr_.6fr] lg:gap-8">
-          <Reveal>
-            <h1 className="inner-title">Fasilitas <span className="brand-gradient-text">produksi.</span></h1>
-            <p className="mt-3 text-sm leading-relaxed sm:text-base text-[#1b3b4b]/85">Alur produksi satu arah, suhu terkontrol, dan ketertelusuran digital.</p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              <a href={siteConfig.plant3dUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl brand-red px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#c1151b]"><Box className="size-4" /> Buka Tur Layout Pabrik 3D <ArrowUpRight className="size-4" /></a>
-              <Link href="/kontak" className="inline-flex items-center rounded-xl border border-[#1b3b4b]/20 px-4 py-2.5 text-sm font-semibold hover:border-[#e31e24] hover:text-[#e31e24]">Jadwalkan Kunjungan Pabrik</Link>
-            </div>
-          </Reveal>
-          <Reveal delay={0.08} className="hidden md:block">
-            <PageVisual id="facility-page-shape" image="/images/landing/poultry-production.webp" alt="Gambaran fasilitas pengolahan daging ayam" />
-          </Reveal>
-        </div>
-      </section>
+      <PageHero
+        title={<>Fasilitas <span className="brand-gradient-text">produksi.</span></>}
+        description="Alur produksi satu arah, suhu terkontrol, dan ketertelusuran digital."
+        image="/images/landing/poultry-production.webp"
+        alt="Gambaran proses pengolahan daging ayam"
+      >
+        <a href={siteConfig.plant3dUrl} target="_blank" rel="noopener noreferrer" className={heroPrimary}><Box className="size-4" /> Tur Pabrik 3D <ArrowUpRight className="size-4" /></a>
+        <Link href="/kontak" className={heroSecondary}>Jadwalkan Kunjungan Pabrik</Link>
+      </PageHero>
 
       <section className="inner-container pb-5 pt-2 sm:pb-7 sm:pt-3">
         <Reveal className="mb-4 sm:mb-5"><h2 className="inner-heading">Lima zona rantai dingin.</h2></Reveal>

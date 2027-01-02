@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import {
+  ArrowDown,
   ArrowUpRight,
   Package,
   Search,
@@ -9,7 +10,8 @@ import {
   Store,
 } from "lucide-react";
 import { useMemo, useState } from "react";
-import { Reveal, SPRING_SNAPPY } from "@/components/MotionPrimitives";
+import { SPRING_SNAPPY } from "@/components/MotionPrimitives";
+import { PageHero, heroPrimary } from "@/components/PageHero";
 import {
   CATALOG_PRODUCTS,
   PRODUCT_CATEGORIES,
@@ -37,22 +39,23 @@ export function CatalogClient() {
 
   return (
     <div className="inner-page pb-7 sm:pb-10">
-      <section className="inner-hero">
-        <div className="inner-container">
-          <Reveal className="flex flex-col justify-between gap-3 md:flex-row md:items-end">
-            <div>
-              <h1 className="inner-title">Katalog <span className="brand-gradient-text">produk.</span></h1>
-              <p className="mt-3 text-sm leading-relaxed text-[#1b3b4b]/85 sm:text-base">Ayam segar, beku, dan olahan untuk retail dan B2B.</p>
-            </div>
-            <div className="relative w-full md:w-80">
-              <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[#1b3b4b]/50" />
-              <input type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Cari produk..." aria-label="Cari produk" className="w-full rounded-xl border border-[#1b3b4b]/15 bg-white py-3 pl-10 pr-4 text-sm text-[#111d24] placeholder:text-[#1b3b4b]/55 focus:border-[#e31e24] focus:outline-none" />
-            </div>
-          </Reveal>
-        </div>
-      </section>
+      <PageHero
+        title={<>Katalog <span className="brand-gradient-text">produk.</span></>}
+        description="Ayam segar, beku, dan olahan untuk retail dan B2B."
+        image="/images/landing/product-selection.webp"
+        alt="Pilihan potongan dada, paha, dan sayap ayam"
+      >
+        <a href="#katalog" className={heroPrimary}>Lihat Produk <ArrowDown className="size-4" /></a>
+      </PageHero>
 
-      <section className="inner-container">
+      <section id="katalog" className="inner-container">
+        <div className="mb-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+          <h2 className="inner-heading">Jelajahi produk.</h2>
+          <div className="relative w-full sm:w-80">
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[#1b3b4b]/50" />
+            <input type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Cari produk..." aria-label="Cari produk" className="w-full rounded-xl border border-[#1b3b4b]/15 bg-white py-3 pl-10 pr-4 text-sm text-[#111d24] placeholder:text-[#1b3b4b]/55 focus:border-[#e31e24] focus:outline-none" />
+          </div>
+        </div>
         {/* Sliding Spring Category Filter Tabs */}
         <div
           role="tablist"
