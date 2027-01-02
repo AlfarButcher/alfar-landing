@@ -32,15 +32,15 @@ export function Navbar() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 pointer-events-none">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-3 sm:pt-4">
+      <div className="mx-auto max-w-7xl px-5 pt-3 sm:px-8 sm:pt-4 lg:px-10">
         <motion.nav
           aria-label="Navigasi Utama"
           layout
           transition={SPRING_SNAPPY}
           className={`pointer-events-auto mx-auto flex items-center justify-between transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300 ${
             scrolled
-              ? "glass-pill max-w-6xl rounded-full px-3 py-2 sm:px-5"
-              : "max-w-7xl rounded-full border border-transparent bg-transparent px-3 py-2.5 sm:px-5"
+              ? "glass-pill w-[calc(100%_-_8px)] max-w-[1080px] rounded-full px-3 py-2 sm:w-[calc(100%_-_24px)] sm:px-5"
+              : "w-full rounded-full bg-transparent py-2.5"
           }`}
         >
           {/* Brand Logo */}

@@ -59,8 +59,8 @@ export function HomeClient() {
 
       <section className="landing-hero">
         <div className={`${container} landing-hero-copy relative z-10`}>
-          <Reveal className="max-w-xl lg:w-[47%]">
-            <h1 className="landing-hero-title font-display text-[38px] font-extrabold leading-[1.09] tracking-[-0.05em] sm:text-[52px] lg:text-[56px] xl:text-[67px]">
+          <Reveal className="w-full max-w-xl lg:w-[47%]">
+            <h1 className="landing-hero-title font-display text-[38px] font-extrabold leading-[1.09] tracking-[-0.05em] sm:text-[52px]">
               Potongan Presisi.<br />
               <span className="brand-gradient-text">Rantai Dingin</span><br />Terjaga<span className="text-[#e31e24]">.</span>
             </h1>

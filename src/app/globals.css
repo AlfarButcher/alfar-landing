@@ -226,7 +226,7 @@ body {
     radial-gradient(ellipse at 75% 100%, rgba(27,59,75,.14), transparent 45%),
     linear-gradient(125deg, #f8f7f4, #fff 58%);
 }
-.landing-hero-copy { padding-top: 96px; padding-bottom: 18px; }
+.landing-hero-copy { width: 100%; padding-top: 96px; padding-bottom: 18px; }
 .landing-hero-visual { flex: 1; min-height: clamp(160px, 29svh, 300px); }
 .landing-hero-ribbon { background: linear-gradient(135deg, rgba(227,30,36,.24), rgba(27,59,75,.23), rgba(27,59,75,.08)); }
 @media (min-width: 640px) {
@@ -235,6 +235,7 @@ body {
 @media (min-width: 1024px) {
   .landing-hero { padding-bottom: 0; }
   .landing-hero-copy { padding-top: 100px; padding-bottom: 64px; }
+  .landing-hero-title { font-size: clamp(44px, 4.25vw, 64px); }
   .landing-hero-visual { min-height: 0; }
 }
 @media (max-width: 639px) and (max-height: 720px) {
