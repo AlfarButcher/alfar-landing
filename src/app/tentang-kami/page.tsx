@@ -24,7 +24,7 @@ export default function TentangKamiPage() {
         <div className="inner-container grid items-center gap-4 md:grid-cols-[1.4fr_.6fr] lg:gap-8">
           <Reveal>
             <h1 className="inner-title">Tentang <span className="brand-gradient-text">Alfar Butcher.</span></h1>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed sm:text-base text-[#1b3b4b]/85">Manufaktur daging ayam di Soreang, Bandung, dengan keahlian butcher, rantai dingin, dan produksi digital.</p>
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed sm:text-base text-[#1b3b4b]/85">Manufaktur daging ayam di Soreang, Bandung, dengan keahlian butcher, rantai dingin, dan produksi digital.</p>
             <Link href="/fasilitas-produksi" className="mt-4 inline-flex items-center gap-2 rounded-xl brand-red px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#c1151b]">Lihat Fasilitas & Tur 3D <ArrowRight className="size-4" /></Link>
           </Reveal>
           <Reveal delay={0.08} className="hidden md:block">
@@ -33,7 +33,7 @@ export default function TentangKamiPage() {
         </div>
       </section>
 
-      <section className="inner-container py-4">
+      <section className="inner-container pb-5 pt-2 sm:pb-6 sm:pt-3">
         <StaggerGroup className="grid grid-cols-2 gap-5 rounded-[24px] brand-metric p-4 sm:grid-cols-4 sm:p-5">
           {[
             [siteConfig.stats.dailyCapacity, "Kapasitas olah harian"],
@@ -46,7 +46,7 @@ export default function TentangKamiPage() {
         </StaggerGroup>
       </section>
 
-      <section className="inner-container py-4">
+      <section className="inner-container pb-5 pt-2 sm:pb-6 sm:pt-3">
         <Reveal className="grid gap-5 rounded-[24px] brand-wash p-5 md:grid-cols-[1fr_1.1fr] md:items-center sm:p-6">
           <div>
             <h2 className="inner-heading">Mitra manufaktur yang andal.</h2>
@@ -63,8 +63,8 @@ export default function TentangKamiPage() {
         </Reveal>
       </section>
 
-      <section className="inner-container pb-7 sm:pb-10">
-        <Reveal className="mb-4"><h2 className="inner-heading">Empat pilar kerja kami.</h2></Reveal>
+      <section className="inner-container pt-2 pb-9 sm:pt-3 sm:pb-12">
+        <Reveal className="mb-4 sm:mb-5"><h2 className="inner-heading">Empat pilar kerja kami.</h2></Reveal>
         <StaggerGroup className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {VALUES.map(({ icon: Icon, title, description }) => (
             <StaggerItem key={title} className="rounded-2xl border border-[#1b3b4b]/10 brand-card p-4 shadow-sm"><Icon className="size-6 text-[#e31e24]" /><h3 className="mt-2 font-display font-bold">{title}</h3><p className="mt-1 text-sm leading-relaxed text-[#1b3b4b]/80">{description}</p></StaggerItem>

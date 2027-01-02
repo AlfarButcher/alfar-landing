@@ -42,7 +42,7 @@ export function CatalogClient() {
           <Reveal className="flex flex-col justify-between gap-3 md:flex-row md:items-end">
             <div>
               <h1 className="inner-title">Katalog <span className="brand-gradient-text">produk.</span></h1>
-              <p className="mt-2 text-sm leading-relaxed text-[#1b3b4b]/85 sm:text-base">Ayam segar, beku, dan olahan untuk retail dan B2B.</p>
+              <p className="mt-3 text-sm leading-relaxed text-[#1b3b4b]/85 sm:text-base">Ayam segar, beku, dan olahan untuk retail dan B2B.</p>
             </div>
             <div className="relative w-full md:w-80">
               <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[#1b3b4b]/50" />
@@ -103,13 +103,13 @@ export function CatalogClient() {
                 transition={SPRING_SNAPPY}
                 className="group flex flex-col overflow-hidden rounded-[22px] border border-[#1b3b4b]/10 brand-card shadow-sm transition-shadow hover:border-[#e31e24]/35 hover:shadow-xl hover:shadow-[#1b3b4b]/[0.06]"
               >
-                <div className="relative flex h-40 items-center justify-center overflow-hidden bg-white p-3 sm:h-44">
+                <div className="relative flex h-36 items-center justify-center overflow-hidden bg-white p-2 sm:h-40">
                   {product.image ? (
                     <img
                       src={product.image}
                       alt={product.name}
                       loading="lazy"
-                      className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
+                      className="h-full w-full scale-110 object-contain transition-transform duration-500 group-hover:scale-[1.15]"
                     />
                   ) : (
                     <div className="flex flex-col items-center gap-2 text-[#1b3b4b]/45">
@@ -139,16 +139,9 @@ export function CatalogClient() {
                       {product.description}
                     </p>
 
-                    <div className="mt-2 flex flex-wrap gap-1">
-                      {product.recommendedFor.map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded-full bg-[#f8f7f4] px-2.5 py-0.5 text-[10.5px] font-semibold text-[#1b3b4b]/80 border border-[#1b3b4b]/8"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
+                    <p className="mt-2 text-[11px] leading-relaxed text-[#1b3b4b]/70">
+                      {product.recommendedFor.join(" · ")}
+                    </p>
                   </div>
 
                   <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#1b3b4b]/10 pt-3">

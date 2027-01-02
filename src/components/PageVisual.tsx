@@ -8,7 +8,7 @@ export function PageVisual({
   alt: string;
 }) {
   return (
-    <div className="relative h-[150px] overflow-hidden rounded-[24px] brand-wash lg:h-[174px]">
+    <div className="relative h-[136px] overflow-hidden rounded-[24px] brand-wash lg:h-[158px]">
       <svg aria-hidden="true" width="0" height="0" className="absolute">
         <defs>
           <clipPath id={id} clipPathUnits="objectBoundingBox">

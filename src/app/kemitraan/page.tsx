@@ -85,13 +85,13 @@ export default function KemitraanPage() {
         <div className="inner-container grid items-center gap-4 md:grid-cols-[1.4fr_.6fr] lg:gap-8">
           <Reveal>
             <h1 className="inner-title">Kemitraan <span className="brand-gradient-text">B2B.</span></h1>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed sm:text-base text-[#1b3b4b]/85">Pasokan ayam sesuai spesifikasi dan jadwal restoran, katering, modern trade, serta distributor.</p>
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed sm:text-base text-[#1b3b4b]/85">Pasokan ayam sesuai spesifikasi dan jadwal restoran, katering, modern trade, serta distributor.</p>
             <div className="mt-4 flex flex-wrap gap-2">
               <Link href="/kontak" className="inline-flex items-center gap-2 rounded-xl brand-red px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#c1151b]">Isi Form Penawaran <ArrowRight className="size-4" /></Link>
               <a href={buildWhatsappUrl("Halo Alfar Butcher, saya ingin menanyakan kerja sama pasokan B2B.")} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl border border-[#1b3b4b]/20 px-4 py-2.5 text-sm font-semibold hover:border-[#e31e24] hover:text-[#e31e24]">WhatsApp Sales <ArrowUpRight className="size-4" /></a>
             </div>
           </Reveal>
-          <Reveal delay={0.08} className="hidden h-[150px] grid-cols-2 gap-2 md:grid lg:h-[174px]">
+          <Reveal delay={0.08} className="hidden h-[136px] grid-cols-2 gap-2 md:grid lg:h-[158px]">
             <div className="flex flex-col justify-between rounded-[22px] brand-dark p-4 text-white">
               <Truck className="size-6" />
               <div><p className="font-display text-lg font-extrabold leading-tight">Pasokan B2B</p><p className="mt-1 text-xs text-white/80">Terjadwal</p></div>
@@ -104,8 +104,8 @@ export default function KemitraanPage() {
         </div>
       </section>
 
-      <section className="inner-container py-3 sm:py-4">
-        <Reveal className="mb-4"><h2 className="inner-heading">Solusi sesuai kebutuhan Anda.</h2></Reveal>
+      <section className="inner-container pb-5 pt-2 sm:pb-6 sm:pt-3">
+        <Reveal className="mb-4 sm:mb-5"><h2 className="inner-heading">Solusi sesuai kebutuhan Anda.</h2></Reveal>
         <StaggerGroup className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {SEGMENTS.map(({ icon: Icon, title, desc }) => (
             <StaggerItem key={title} className="rounded-[22px] border border-[#1b3b4b]/10 brand-card p-4 shadow-sm">
@@ -116,7 +116,7 @@ export default function KemitraanPage() {
         </StaggerGroup>
       </section>
 
-      <section className="inner-container py-3 sm:py-4">
+      <section className="inner-container pb-5 pt-2 sm:pb-6 sm:pt-3">
         <Reveal className="rounded-[26px] brand-wash p-5 sm:p-6">
           <h2 className="inner-heading">Mulai dalam empat langkah.</h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -131,7 +131,7 @@ export default function KemitraanPage() {
         </Reveal>
       </section>
 
-      <section className="inner-container grid gap-7 py-5 sm:pb-9 lg:grid-cols-[.7fr_1.3fr] lg:gap-12">
+      <section className="inner-container grid gap-7 pt-4 pb-9 sm:pt-6 sm:pb-12 lg:grid-cols-[.7fr_1.3fr] lg:gap-12">
         <Reveal>
           <h2 className="inner-heading">FAQ Kemitraan B2B.</h2>
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#1b3b4b]/80">Tim kami siap membantu kebutuhan sampel, MOQ, dan jadwal pengiriman Anda.</p>

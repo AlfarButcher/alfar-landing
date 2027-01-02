@@ -25,7 +25,7 @@ export default function FasilitasProduksiPage() {
         <div className="inner-container grid items-center gap-4 md:grid-cols-[1.4fr_.6fr] lg:gap-8">
           <Reveal>
             <h1 className="inner-title">Fasilitas <span className="brand-gradient-text">produksi.</span></h1>
-            <p className="mt-1.5 text-sm leading-relaxed sm:text-base text-[#1b3b4b]/85">Alur produksi satu arah, suhu terkontrol, dan ketertelusuran digital.</p>
+            <p className="mt-3 text-sm leading-relaxed sm:text-base text-[#1b3b4b]/85">Alur produksi satu arah, suhu terkontrol, dan ketertelusuran digital.</p>
             <div className="mt-4 flex flex-wrap gap-2">
               <a href={siteConfig.plant3dUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl brand-red px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#c1151b]"><Box className="size-4" /> Buka Tur Layout Pabrik 3D <ArrowUpRight className="size-4" /></a>
               <Link href="/kontak" className="inline-flex items-center rounded-xl border border-[#1b3b4b]/20 px-4 py-2.5 text-sm font-semibold hover:border-[#e31e24] hover:text-[#e31e24]">Jadwalkan Kunjungan Pabrik</Link>
@@ -37,8 +37,8 @@ export default function FasilitasProduksiPage() {
         </div>
       </section>
 
-      <section className="inner-container py-4 sm:py-6">
-        <Reveal className="mb-4"><h2 className="inner-heading">Lima zona rantai dingin.</h2></Reveal>
+      <section className="inner-container pb-5 pt-2 sm:pb-7 sm:pt-3">
+        <Reveal className="mb-4 sm:mb-5"><h2 className="inner-heading">Lima zona rantai dingin.</h2></Reveal>
         <StaggerGroup className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {ZONES.map(({ icon: Icon, title, temp, description }, index) => (
             <StaggerItem key={title} className="rounded-[22px] border border-[#1b3b4b]/10 brand-card p-4 shadow-sm">
@@ -57,7 +57,7 @@ export default function FasilitasProduksiPage() {
         </StaggerGroup>
       </section>
 
-      <section className="inner-container pb-7 sm:pb-10">
+      <section className="inner-container pt-2 pb-9 sm:pt-3 sm:pb-12">
         <Reveal className="relative overflow-hidden rounded-[26px] brand-dark p-5 text-white sm:p-7">
           <div aria-hidden="true" className="bg-cold-grid absolute inset-0 opacity-35" />
           <div className="relative grid items-center gap-6 md:grid-cols-[1fr_.8fr]">

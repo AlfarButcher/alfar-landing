@@ -45,7 +45,7 @@ export function ContactClient() {
           <Reveal className="flex flex-col justify-between gap-3 md:flex-row md:items-center">
             <div>
               <h1 className="inner-title">Penawaran <span className="brand-gradient-text">B2B.</span></h1>
-              <p className="mt-2 text-sm leading-relaxed text-[#1b3b4b]/85 sm:text-base">Sampaikan produk dan estimasi volume. Tim Sales B2B siap membantu.</p>
+              <p className="mt-3 text-sm leading-relaxed text-[#1b3b4b]/85 sm:text-base">Sampaikan produk dan estimasi volume. Tim Sales B2B siap membantu.</p>
             </div>
             <a href={salesWhatsappUrl} target="_blank" rel="noopener noreferrer" className="flex w-fit items-center gap-3 rounded-xl border border-[#1b3b4b]/10 bg-white px-3 py-2 shadow-sm transition hover:border-[#e31e24]/40">
               <div className="flex size-9 shrink-0 items-center justify-center rounded-xl brand-icon"><Phone className="size-4" /></div>
@@ -56,7 +56,7 @@ export function ContactClient() {
         </div>
       </section>
 
-      <section className="inner-container pb-7 sm:pb-10">
+      <section className="inner-container pb-9 sm:pb-12">
         <div className="grid gap-4 lg:grid-cols-[1.2fr_.8fr] lg:items-start">
           {/* Form */}
           <div className="min-w-0">

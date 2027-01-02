@@ -50,7 +50,7 @@ body {
 
 /* Apple-style frosted glass surface */
 .glass-pill {
-  background: rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(22px) saturate(185%);
   -webkit-backdrop-filter: blur(22px) saturate(185%);
   border: 1px solid rgba(27, 59, 75, 0.12);
@@ -155,38 +155,39 @@ body {
 }
 
 .inner-hero {
-  padding-top: 94px;
-  padding-bottom: 18px;
-  background: radial-gradient(ellipse at 93% 4%, rgba(27,59,75,.13), transparent 45%), radial-gradient(ellipse at 9% 5%, rgba(227,30,36,.08), transparent 42%), linear-gradient(180deg, #f8f7f4, white 95%);
+  padding-top: 126px;
+  padding-bottom: 28px;
+  background: radial-gradient(ellipse at 92% 0%, rgba(27,59,75,.055), transparent 49%), radial-gradient(ellipse at 10% 0%, rgba(227,30,36,.04), transparent 46%), #fff;
 }
 
 .inner-title {
   font-family: var(--font-plus-jakarta), sans-serif;
-  font-size: clamp(2.1rem, 4.2vw, 3.65rem);
+  font-size: clamp(2.25rem, 4.4vw, 3.85rem);
   font-weight: 800;
-  letter-spacing: -.05em;
-  line-height: 1.08;
+  letter-spacing: -.04em;
+  line-height: 1.1;
 }
 .inner-heading {
   font-family: var(--font-plus-jakarta), sans-serif;
   font-size: clamp(1.5rem, 2.6vw, 2rem);
   font-weight: 800;
-  letter-spacing: -.035em;
+  letter-spacing: -.032em;
   line-height: 1.2;
 }
 
 @media (min-width: 640px) {
   .inner-container { padding-inline: 32px; }
-  .inner-hero { padding-top: 103px; padding-bottom: 22px; }
+  .inner-hero { padding-top: 140px; padding-bottom: 34px; }
 }
 @media (min-width: 1024px) {
   .inner-container { padding-inline: 40px; }
+  .inner-hero { padding-top: 150px; }
 }
 
 /* Brand gradients use the existing Alfar reds, navies, and warm neutrals. */
 .brand-wash {
-  background: radial-gradient(ellipse at 100% 0%, rgba(27,59,75,.12), transparent 64%),
-    linear-gradient(135deg, #f8f7f4, #fff 52%, rgba(227,30,36,.05));
+  background: radial-gradient(ellipse at 100% 0%, rgba(27,59,75,.065), transparent 64%),
+    linear-gradient(135deg, #f8f7f4, #fff 57%, rgba(227,30,36,.035));
 }
 .brand-dark {
   background: radial-gradient(ellipse at 100% 105%, rgba(227,30,36,.38), transparent 60%),
@@ -205,8 +206,8 @@ body {
   color: white;
 }
 .brand-card {
-  background: linear-gradient(150deg, #fff 55%, rgba(27,59,75,.035));
-  box-shadow: 0 6px 20px -16px rgba(27,59,75,.3);
+  background: linear-gradient(150deg, #fff 62%, #f8f8f7);
+  box-shadow: 0 8px 24px -18px rgba(27,59,75,.24);
 }
 .brand-gradient-text {
   color: var(--brand-red);
@@ -226,11 +227,11 @@ body {
     radial-gradient(ellipse at 75% 100%, rgba(27,59,75,.14), transparent 45%),
     linear-gradient(125deg, #f8f7f4, #fff 58%);
 }
-.landing-hero-copy { width: 100%; padding-top: 96px; padding-bottom: 18px; }
+.landing-hero-copy { width: 100%; padding-top: 122px; padding-bottom: 22px; }
 .landing-hero-visual { flex: 1; min-height: clamp(160px, 29svh, 300px); }
 .landing-hero-ribbon { background: linear-gradient(135deg, rgba(227,30,36,.24), rgba(27,59,75,.23), rgba(27,59,75,.08)); }
 @media (min-width: 640px) {
-  .landing-hero-copy { padding-top: 108px; padding-bottom: 24px; }
+  .landing-hero-copy { padding-top: 136px; padding-bottom: 24px; }
 }
 @media (min-width: 1024px) {
   .landing-hero { padding-bottom: 0; }
@@ -239,7 +240,7 @@ body {
   .landing-hero-visual { min-height: 0; }
 }
 @media (max-width: 639px) and (max-height: 720px) {
-  .landing-hero-copy { padding-top: 84px; padding-bottom: 14px; }
+  .landing-hero-copy { padding-top: 112px; padding-bottom: 17px; }
   .landing-hero-title { font-size: 34px; }
 }
 .footer-curve {
