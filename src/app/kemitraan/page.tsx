@@ -82,37 +82,41 @@ export default function KemitraanPage() {
   return (
     <div className="inner-page">
       <section className="inner-hero">
-        <div className="inner-container grid items-center gap-6 md:grid-cols-2 lg:gap-10">
+        <div className="inner-container grid items-center gap-4 md:grid-cols-[1.4fr_.6fr] lg:gap-8">
           <Reveal>
-            <h1 className="inner-title">Pasokan andal, bisnis terus berkembang<span className="text-[#e31e24]">.</span></h1>
-            <p className="mt-4 max-w-lg leading-relaxed text-[#1b3b4b]/85">Solusi daging ayam untuk restoran, katering, modern trade, dan distributor sesuai spesifikasi serta jadwal bisnis Anda.</p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link href="/kontak" className="inline-flex items-center gap-2 rounded-2xl brand-red px-5 py-3 text-sm font-semibold text-white hover:bg-[#c1151b]">Isi Form Penawaran <ArrowRight className="size-4" /></Link>
-              <a href={buildWhatsappUrl("Halo Alfar Butcher, saya ingin menanyakan kerja sama pasokan B2B.")} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-2xl border border-[#1b3b4b]/20 px-5 py-3 text-sm font-semibold hover:border-[#e31e24] hover:text-[#e31e24]">WhatsApp Sales <ArrowUpRight className="size-4" /></a>
+            <h1 className="inner-title">Kemitraan <span className="brand-gradient-text">B2B.</span></h1>
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed sm:text-base text-[#1b3b4b]/85">Pasokan ayam sesuai spesifikasi dan jadwal restoran, katering, modern trade, serta distributor.</p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              <Link href="/kontak" className="inline-flex items-center gap-2 rounded-xl brand-red px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#c1151b]">Isi Form Penawaran <ArrowRight className="size-4" /></Link>
+              <a href={buildWhatsappUrl("Halo Alfar Butcher, saya ingin menanyakan kerja sama pasokan B2B.")} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl border border-[#1b3b4b]/20 px-4 py-2.5 text-sm font-semibold hover:border-[#e31e24] hover:text-[#e31e24]">WhatsApp Sales <ArrowUpRight className="size-4" /></a>
             </div>
           </Reveal>
-          <Reveal delay={0.08} className="grid grid-cols-2 gap-3 rounded-[28px] brand-wash p-3">
-            <div className="overflow-hidden rounded-tl-[40%] rounded-tr-2xl rounded-bl-2xl rounded-br-2xl bg-white"><img src="/images/products/dada-boneless.jpg" alt="Boneless dada ayam" className="h-28 w-full object-contain sm:h-32 lg:h-36" /></div>
-            <div className="flex flex-col justify-center rounded-2xl brand-dark p-3 text-white sm:p-4"><Truck className="size-6" /><p className="mt-2 font-display text-sm font-bold sm:text-xl">Pasokan B2B</p><p className="mt-1 text-xs text-white/80">Terjadwal sesuai kebutuhan.</p></div>
-            <div className="flex flex-col justify-center rounded-2xl brand-card p-3 sm:p-4"><ChefHat className="size-6 text-[#e31e24]" /><p className="mt-2 font-display text-sm font-bold sm:text-xl">Custom Cut</p><p className="mt-1 text-xs text-[#1b3b4b]/75">Spesifikasi untuk bisnis Anda.</p></div>
-            <div className="overflow-hidden rounded-tl-2xl rounded-tr-2xl rounded-bl-2xl rounded-br-[40%] bg-white"><img src="/images/products/ayam-potong.jpg" alt="Ayam potong Alfar Butcher" className="h-28 w-full object-contain sm:h-32 lg:h-36" /></div>
+          <Reveal delay={0.08} className="hidden h-[150px] grid-cols-2 gap-2 md:grid lg:h-[174px]">
+            <div className="flex flex-col justify-between rounded-[22px] brand-dark p-4 text-white">
+              <Truck className="size-6" />
+              <div><p className="font-display text-lg font-extrabold leading-tight">Pasokan B2B</p><p className="mt-1 text-xs text-white/80">Terjadwal</p></div>
+            </div>
+            <div className="flex flex-col justify-between rounded-[22px] brand-wash p-4">
+              <ChefHat className="size-6 text-[#e31e24]" />
+              <div><p className="font-display text-lg font-extrabold leading-tight">Custom Cut</p><p className="mt-1 text-xs text-[#1b3b4b]/75">Sesuai spesifikasi</p></div>
+            </div>
           </Reveal>
         </div>
       </section>
 
-      <section className="inner-container py-4 sm:py-6">
+      <section className="inner-container py-3 sm:py-4">
         <Reveal className="mb-4"><h2 className="inner-heading">Solusi sesuai kebutuhan Anda.</h2></Reveal>
         <StaggerGroup className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {SEGMENTS.map(({ icon: Icon, title, desc }) => (
             <StaggerItem key={title} className="rounded-[22px] border border-[#1b3b4b]/10 brand-card p-4 shadow-sm">
-              <span className="flex size-11 items-center justify-center rounded-xl brand-icon"><Icon className="size-5" /></span>
-              <h3 className="mt-3 font-display text-base font-bold">{title}</h3><p className="mt-2 text-sm leading-relaxed text-[#1b3b4b]/75">{desc}</p>
+              <span className="flex size-9 items-center justify-center rounded-xl brand-icon"><Icon className="size-5" /></span>
+              <h3 className="mt-2 font-display text-base font-bold">{title}</h3><p className="mt-2 text-sm leading-relaxed text-[#1b3b4b]/75">{desc}</p>
             </StaggerItem>
           ))}
         </StaggerGroup>
       </section>
 
-      <section className="inner-container py-4 sm:py-6">
+      <section className="inner-container py-3 sm:py-4">
         <Reveal className="rounded-[26px] brand-wash p-5 sm:p-6">
           <h2 className="inner-heading">Mulai dalam empat langkah.</h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -135,7 +139,7 @@ export default function KemitraanPage() {
         </Reveal>
         <div className="divide-y divide-[#1b3b4b]/10 rounded-[22px] border border-[#1b3b4b]/10 px-5 shadow-sm">
           {FAQS.map((item) => (
-            <details key={item.q} className="group py-5 first:pt-5">
+            <details key={item.q} className="group py-3.5">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-bold marker:hidden [&::-webkit-details-marker]:hidden">
                 {item.q}<span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-[#e31e24]/8 text-lg text-[#e31e24] transition group-open:rotate-45">+</span>
               </summary>

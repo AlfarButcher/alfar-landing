@@ -39,7 +39,7 @@ export function Navbar() {
           transition={SPRING_SNAPPY}
           className={`pointer-events-auto mx-auto flex items-center justify-between transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300 ${
             scrolled
-              ? "glass-pill w-[calc(100%_-_8px)] max-w-[1080px] rounded-full px-3 py-2 sm:w-[calc(100%_-_24px)] sm:px-5"
+              ? "glass-pill w-full rounded-full px-3 py-2 sm:px-5"
               : "w-full rounded-full bg-transparent py-2.5"
           }`}
         >

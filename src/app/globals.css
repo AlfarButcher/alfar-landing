@@ -155,17 +155,17 @@ body {
 }
 
 .inner-hero {
-  padding-top: 100px;
-  padding-bottom: 24px;
+  padding-top: 94px;
+  padding-bottom: 18px;
   background: radial-gradient(ellipse at 93% 4%, rgba(27,59,75,.13), transparent 45%), radial-gradient(ellipse at 9% 5%, rgba(227,30,36,.08), transparent 42%), linear-gradient(180deg, #f8f7f4, white 95%);
 }
 
 .inner-title {
   font-family: var(--font-plus-jakarta), sans-serif;
-  font-size: clamp(2rem, 3.7vw, 3.25rem);
+  font-size: clamp(2.1rem, 4.2vw, 3.65rem);
   font-weight: 800;
-  letter-spacing: -.045em;
-  line-height: 1.13;
+  letter-spacing: -.05em;
+  line-height: 1.08;
 }
 .inner-heading {
   font-family: var(--font-plus-jakarta), sans-serif;
@@ -177,7 +177,7 @@ body {
 
 @media (min-width: 640px) {
   .inner-container { padding-inline: 32px; }
-  .inner-hero { padding-top: 112px; padding-bottom: 32px; }
+  .inner-hero { padding-top: 103px; padding-bottom: 22px; }
 }
 @media (min-width: 1024px) {
   .inner-container { padding-inline: 40px; }

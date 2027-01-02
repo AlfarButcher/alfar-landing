@@ -41,23 +41,30 @@ export function ContactClient() {
   return (
     <div className="inner-page">
       <section className="inner-hero">
-        <div className="inner-container grid gap-6 lg:grid-cols-[.9fr_1.1fr] lg:items-start lg:gap-12">
-          <Reveal className="max-w-xl lg:pt-4">
-            <h1 className="inner-title">Mulai kebutuhan pasokan Anda<span className="text-[#e31e24]">.</span></h1>
-            <p className="mt-4 text-base leading-relaxed text-[#1b3b4b]/85">Isi kebutuhan produk dan estimasi volume. Tim Sales B2B kami siap membantu melalui WhatsApp.</p>
-            <div className="mt-6 flex items-center gap-3">
-              <div className="flex size-11 shrink-0 items-center justify-center rounded-2xl brand-icon"><Phone className="size-5" /></div>
-              <div><p className="text-xs text-[#1b3b4b]/75">Sales B2B</p><a href={salesWhatsappUrl} target="_blank" rel="noopener noreferrer" className="font-display font-bold transition hover:text-[#e31e24]">{siteConfig.whatsappDisplay}</a></div>
+        <div className="inner-container">
+          <Reveal className="flex flex-col justify-between gap-3 md:flex-row md:items-center">
+            <div>
+              <h1 className="inner-title">Penawaran <span className="brand-gradient-text">B2B.</span></h1>
+              <p className="mt-2 text-sm leading-relaxed text-[#1b3b4b]/85 sm:text-base">Sampaikan produk dan estimasi volume. Tim Sales B2B siap membantu.</p>
             </div>
+            <a href={salesWhatsappUrl} target="_blank" rel="noopener noreferrer" className="flex w-fit items-center gap-3 rounded-xl border border-[#1b3b4b]/10 bg-white px-3 py-2 shadow-sm transition hover:border-[#e31e24]/40">
+              <div className="flex size-9 shrink-0 items-center justify-center rounded-xl brand-icon"><Phone className="size-4" /></div>
+              <div><p className="text-xs text-[#1b3b4b]/75">Sales B2B</p><p className="font-display text-sm font-bold">{siteConfig.whatsappDisplay}</p></div>
+              <ArrowUpRight className="ml-2 size-4 text-[#e31e24]" />
+            </a>
           </Reveal>
+        </div>
+      </section>
 
+      <section className="inner-container pb-7 sm:pb-10">
+        <div className="grid gap-4 lg:grid-cols-[1.2fr_.8fr] lg:items-start">
           {/* Form */}
-          <div className="min-w-0 lg:row-span-2">
+          <div className="min-w-0">
             <form
               onSubmit={handleSubmit}
-              className="space-y-4 rounded-[28px] border border-[#1b3b4b]/10 brand-card p-5 shadow-sm sm:p-6"
+              className="space-y-3 rounded-[24px] border border-[#1b3b4b]/10 brand-card p-4 shadow-sm sm:p-5"
             >
-              <div className="border-b border-[#1b3b4b]/10 pb-4"><h2 className="font-display text-xl font-extrabold">Permintaan penawaran B2B</h2><p className="mt-1 text-xs text-[#1b3b4b]/75">Lengkapi informasi berikut.</p></div>
+              <h2 className="font-display text-lg font-extrabold">Detail kebutuhan</h2>
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
                   <label
@@ -179,9 +186,9 @@ export function ContactClient() {
           </div>
 
           {/* Info Column */}
-          <div className="space-y-3 lg:col-start-1">
-            <div className="space-y-4 rounded-[24px] brand-dark p-5 text-white">
-              <h2 className="font-display text-xl font-extrabold">
+          <div className="space-y-3">
+            <div className="space-y-3 rounded-[24px] brand-dark p-4 text-white sm:p-5">
+              <h2 className="font-display text-lg font-extrabold">
                 Lokasi &amp; Kontak Pabrik
               </h2>
               <ul className="space-y-3 text-sm text-white/80">

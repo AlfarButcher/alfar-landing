@@ -38,42 +38,26 @@ export function CatalogClient() {
   return (
     <div className="inner-page pb-7 sm:pb-10">
       <section className="inner-hero">
-       <div className="inner-container">
-        <Reveal className="grid items-center gap-7 md:grid-cols-[1.1fr_.9fr] lg:gap-14">
-          <div className="max-w-2xl">
-            <h1 className="inner-title">Potongan pilihan. Kualitas terstandar<span className="text-[#e31e24]">.</span></h1>
-            <p className="mt-4 text-base leading-relaxed text-[#1b3b4b]/85">Produk segar, beku, dan olahan dalam kemasan retail maupun curah B2B.</p>
-          </div>
-          <div className="grid grid-cols-3 gap-2 overflow-hidden rounded-[26px] brand-wash p-3 sm:p-4">
-            {[
-              ["/images/products/dada-boneless.jpg", "Boneless"],
-              ["/images/products/ayam-potong.jpg", "Karkas"],
-              ["/images/products/chicken-saikoro.jpg", "Olahan"],
-            ].map(([image, name], index) => (
-              <div key={name} className={`overflow-hidden rounded-2xl bg-white text-center ${index === 0 ? "rounded-tl-[40%]" : index === 2 ? "rounded-br-[40%]" : ""}`}>
-                <img src={image} alt={name} className="h-24 w-full object-contain sm:h-32 lg:h-36" />
-                <p className="pb-3 text-xs font-semibold text-[#1b3b4b]">{name}</p>
-              </div>
-            ))}
-          </div>
-        </Reveal>
-       </div>
+        <div className="inner-container">
+          <Reveal className="flex flex-col justify-between gap-3 md:flex-row md:items-end">
+            <div>
+              <h1 className="inner-title">Katalog <span className="brand-gradient-text">produk.</span></h1>
+              <p className="mt-2 text-sm leading-relaxed text-[#1b3b4b]/85 sm:text-base">Ayam segar, beku, dan olahan untuk retail dan B2B.</p>
+            </div>
+            <div className="relative w-full md:w-80">
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[#1b3b4b]/50" />
+              <input type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Cari produk..." aria-label="Cari produk" className="w-full rounded-xl border border-[#1b3b4b]/15 bg-white py-3 pl-10 pr-4 text-sm text-[#111d24] placeholder:text-[#1b3b4b]/55 focus:border-[#e31e24] focus:outline-none" />
+            </div>
+          </Reveal>
+        </div>
       </section>
 
       <section className="inner-container">
-        <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-          <h2 className="inner-heading">Jelajahi produk.</h2>
-          <div className="relative w-full sm:w-80">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[#1b3b4b]/50" />
-            <input type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Cari produk..." aria-label="Cari produk" className="w-full rounded-2xl border border-[#1b3b4b]/15 bg-[#f8f7f4] py-3 pl-10 pr-4 text-sm text-[#111d24] placeholder:text-[#1b3b4b]/55 focus:border-[#e31e24] focus:outline-none" />
-          </div>
-        </div>
-
         {/* Sliding Spring Category Filter Tabs */}
         <div
           role="tablist"
           aria-label="Kategori produk"
-          className="mt-5 flex flex-wrap items-center gap-2 rounded-2xl bg-[#f8f7f4] p-2"
+          className="flex flex-wrap items-center gap-1.5 rounded-2xl bg-[#f8f7f4] p-1.5"
         >
           {PRODUCT_CATEGORIES.map((cat) => {
             const active = selectedCategory === cat;
@@ -84,7 +68,7 @@ export function CatalogClient() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setSelectedCategory(cat)}
-                className={`relative isolate rounded-xl px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
+                className={`relative isolate rounded-xl px-3 py-2 text-xs font-semibold transition-colors sm:text-sm ${
                   active
                     ? "text-white"
                     : "text-[#1b3b4b]/80 hover:text-[#111d24]"
@@ -106,7 +90,7 @@ export function CatalogClient() {
         {/* Product Grid */}
         <motion.div
           layout
-          className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+          className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
         >
           <AnimatePresence mode="popLayout">
             {filtered.map((product) => (

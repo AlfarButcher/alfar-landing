@@ -21,13 +21,13 @@ export default function TentangKamiPage() {
   return (
     <div className="inner-page">
       <section className="inner-hero">
-        <div className="inner-container grid items-center gap-6 md:grid-cols-2 lg:gap-10">
+        <div className="inner-container grid items-center gap-4 md:grid-cols-[1.4fr_.6fr] lg:gap-8">
           <Reveal>
-            <h1 className="inner-title">Kualitas yang tumbuh bersama bisnis Anda<span className="text-[#e31e24]">.</span></h1>
-            <p className="mt-4 max-w-lg text-base leading-relaxed text-[#1b3b4b]/85">Berbasis di Soreang, Bandung, kami menggabungkan keahlian butcher, fasilitas rantai dingin, dan sistem produksi digital untuk pasokan ayam yang konsisten.</p>
-            <Link href="/fasilitas-produksi" className="mt-6 inline-flex items-center gap-2 rounded-2xl brand-red px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#c1151b]">Lihat Fasilitas & Tur 3D <ArrowRight className="size-4" /></Link>
+            <h1 className="inner-title">Tentang <span className="brand-gradient-text">Alfar Butcher.</span></h1>
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed sm:text-base text-[#1b3b4b]/85">Manufaktur daging ayam di Soreang, Bandung, dengan keahlian butcher, rantai dingin, dan produksi digital.</p>
+            <Link href="/fasilitas-produksi" className="mt-4 inline-flex items-center gap-2 rounded-xl brand-red px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#c1151b]">Lihat Fasilitas & Tur 3D <ArrowRight className="size-4" /></Link>
           </Reveal>
-          <Reveal delay={0.08}>
+          <Reveal delay={0.08} className="hidden md:block">
             <PageVisual id="about-page-shape" image="/images/landing/boneless-preparation.webp" alt="Persiapan daging ayam segar" />
           </Reveal>
         </div>
@@ -41,29 +41,25 @@ export default function TentangKamiPage() {
             [siteConfig.stats.gramasiTolerance, "Toleransi gramasi"],
             [siteConfig.stats.coldStorageTemp, "Suhu cold storage"],
           ].map(([value, label]) => (
-            <StaggerItem key={label} className="text-center"><p className="font-display text-2xl font-extrabold sm:text-3xl">{value}</p><p className="mt-1 text-xs text-white/80">{label}</p></StaggerItem>
+            <StaggerItem key={label} className="text-center"><p className="font-display text-2xl font-extrabold sm:text-[38px] tracking-tight">{value}</p><p className="mt-1 text-xs text-white/80">{label}</p></StaggerItem>
           ))}
         </StaggerGroup>
       </section>
 
-      <section className="inner-container grid items-center gap-8 py-7 md:grid-cols-[.85fr_1.15fr] lg:gap-10">
-        <Reveal className="relative overflow-hidden rounded-[28px] brand-dark p-5 text-white sm:p-7">
-          <div aria-hidden="true" className="bg-cold-grid absolute inset-0 opacity-30" />
-          <div className="relative flex min-h-40 flex-col items-center justify-center gap-3 text-center">
-            <img src="/images/logos/logo-circle-red.png" alt="Alfar Butcher" className="size-20 object-contain" />
-            <p className="font-display text-2xl font-extrabold">Alfar Butcher</p>
-            <p className="text-sm text-white/75">{siteConfig.locationShort}</p>
+      <section className="inner-container py-4">
+        <Reveal className="grid gap-5 rounded-[24px] brand-wash p-5 md:grid-cols-[1fr_1.1fr] md:items-center sm:p-6">
+          <div>
+            <h2 className="inner-heading">Mitra manufaktur yang andal.</h2>
+            <p className="mt-2 text-sm leading-relaxed text-[#1b3b4b]/80">Transparansi bobot, keamanan pangan, dan inovasi rantai pasok digital.</p>
           </div>
-        </Reveal>
-        <Reveal>
-          <h2 className="inner-heading">Mitra manufaktur yang andal.</h2>
-          <p className="mt-3 leading-relaxed text-[#1b3b4b]/80">Mengutamakan transparansi bobot, keamanan pangan, dan inovasi rantai pasok digital di Jawa Barat.</p>
-          <ul className="mt-5 space-y-3 text-sm text-[#1b3b4b]">
-            {["Potongan segar dan beku sesuai kebutuhan bisnis", "Menjaga kesegaran melalui ABF dan cold storage", "Mendukung ritel harian melalui Alfar Foodmart"].map((item) => (
-              <li key={item} className="flex items-start gap-2.5"><Check className="mt-0.5 size-4 shrink-0 rounded-full bg-[#e31e24] p-0.5 text-white" />{item}</li>
-            ))}
-          </ul>
-          <a href={siteConfig.foodmart.linktreeUrl} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#e31e24] hover:text-[#c1151b]"><Store className="size-4" /> Alfar Foodmart <ArrowUpRight className="size-4" /></a>
+          <div>
+            <ul className="space-y-2 text-sm text-[#1b3b4b]">
+              {["Potongan segar dan beku sesuai kebutuhan bisnis", "Kesegaran melalui ABF dan cold storage", "Ritel harian melalui Alfar Foodmart"].map((item) => (
+                <li key={item} className="flex items-start gap-2.5"><Check className="mt-0.5 size-4 shrink-0 rounded-full bg-[#e31e24] p-0.5 text-white" />{item}</li>
+              ))}
+            </ul>
+            <a href={siteConfig.foodmart.linktreeUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-2 text-sm font-bold text-[#e31e24] hover:text-[#c1151b]"><Store className="size-4" /> Alfar Foodmart <ArrowUpRight className="size-4" /></a>
+          </div>
         </Reveal>
       </section>
 
@@ -71,7 +67,7 @@ export default function TentangKamiPage() {
         <Reveal className="mb-4"><h2 className="inner-heading">Empat pilar kerja kami.</h2></Reveal>
         <StaggerGroup className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {VALUES.map(({ icon: Icon, title, description }) => (
-            <StaggerItem key={title} className="rounded-2xl border border-[#1b3b4b]/10 brand-card p-4 shadow-sm"><Icon className="size-6 text-[#e31e24]" /><h3 className="mt-3 font-display font-bold">{title}</h3><p className="mt-1 text-sm leading-relaxed text-[#1b3b4b]/80">{description}</p></StaggerItem>
+            <StaggerItem key={title} className="rounded-2xl border border-[#1b3b4b]/10 brand-card p-4 shadow-sm"><Icon className="size-6 text-[#e31e24]" /><h3 className="mt-2 font-display font-bold">{title}</h3><p className="mt-1 text-sm leading-relaxed text-[#1b3b4b]/80">{description}</p></StaggerItem>
           ))}
         </StaggerGroup>
         <div className="mt-5 grid gap-3 rounded-[24px] brand-wash p-4 sm:grid-cols-3 sm:p-5">
