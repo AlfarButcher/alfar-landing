@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
+import { motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -33,10 +33,8 @@ export function Navbar() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 pointer-events-none">
       <div className="mx-auto max-w-7xl px-5 pt-3 sm:px-8 sm:pt-4 lg:px-10">
-        <motion.nav
+        <nav
           aria-label="Navigasi Utama"
-          layout
-          transition={SPRING_SNAPPY}
           className={`pointer-events-auto mx-auto flex items-center justify-between transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300 ${
             scrolled
               ? "glass-pill w-full rounded-full px-3 py-2 sm:px-5"
@@ -51,9 +49,7 @@ export function Navbar() {
             <img
               src="/images/logos/logo-circle-duotone.png"
               alt="Logo Alfar Butcher"
-              className={`transition-all duration-300 ${
-                scrolled ? "h-9 w-9" : "h-10 w-10"
-              }`}
+              className={scrolled ? "h-9 w-9" : "h-10 w-10"}
             />
             <div className="flex flex-col leading-none">
               <span
@@ -81,6 +77,7 @@ export function Navbar() {
                 <Link
                   key={item.href}
                   href={item.href}
+                  aria-current={active ? "page" : undefined}
                   className={`relative px-3.5 py-2 text-[13.5px] font-medium transition-colors ${
                     active
                       ? "text-[#e31e24]"
@@ -124,49 +121,46 @@ export function Navbar() {
               )}
             </button>
           </div>
-        </motion.nav>
+        </nav>
 
         {/* Mobile Frosted Drawer */}
-        <AnimatePresence>
-          {mobileOpen && (
-            <motion.div
-              initial={{ opacity: 0, y: -12, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -10, scale: 0.98 }}
-              transition={SPRING_SNAPPY}
-              className="pointer-events-auto glass-pill mt-2.5 overflow-hidden rounded-3xl p-3 lg:hidden"
-            >
-              <div className="flex flex-col gap-1">
-                {NAV_LINKS.map((item) => {
-                  const active =
-                    item.href === "/"
-                      ? pathname === "/"
-                      : pathname.startsWith(item.href);
-                  return (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      className={`rounded-2xl px-4 py-2.5 text-sm font-semibold transition-colors ${
-                        active
-                          ? "bg-[#1b3b4b] text-white"
-                          : "text-[#111d24] hover:bg-[#1b3b4b]/6"
-                      }`}
-                    >
-                      {item.label}
-                    </Link>
-                  );
-                })}
-                <Link
-                  href="/kontak"
-                  className="mt-1 flex items-center justify-center gap-1.5 rounded-2xl bg-[#e31e24] px-4 py-2.5 text-sm font-semibold text-white"
-                >
-                  <span>Minta Penawaran B2B</span>
-                  <ArrowUpRight className="h-4 w-4" />
-                </Link>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+        {mobileOpen && (
+          <div
+            className="pointer-events-auto glass-pill mt-2.5 overflow-hidden rounded-3xl p-3 lg:hidden"
+          >
+            <div className="flex flex-col gap-1">
+              {NAV_LINKS.map((item) => {
+                const active =
+                  item.href === "/"
+                    ? pathname === "/"
+                    : pathname.startsWith(item.href);
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    aria-current={active ? "page" : undefined}
+                    onClick={() => setMobileOpen(false)}
+                    className={`rounded-2xl px-4 py-2.5 text-sm font-semibold transition-colors ${
+                      active
+                        ? "bg-[#1b3b4b] text-white"
+                        : "text-[#111d24] hover:bg-[#1b3b4b]/6"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
+              <Link
+                href="/kontak"
+                onClick={() => setMobileOpen(false)}
+                className="mt-1 flex items-center justify-center gap-1.5 rounded-2xl bg-[#e31e24] px-4 py-2.5 text-sm font-semibold text-white"
+              >
+                <span>Minta Penawaran B2B</span>
+                <ArrowUpRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+        )}
       </div>
     </header>
   );

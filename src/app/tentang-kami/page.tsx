@@ -34,32 +34,37 @@ export default function TentangKamiPage() {
       </section>
 
       <section className="inner-container pb-5 pt-2 sm:pb-6 sm:pt-3">
-        <StaggerGroup className="grid grid-cols-2 gap-5 rounded-[24px] brand-metric p-4 sm:grid-cols-4 sm:p-5">
-          {[
-            [siteConfig.stats.dailyCapacity, "Kapasitas olah harian"],
-            [siteConfig.stats.activeSkus, "Varian produk"],
-            [siteConfig.stats.gramasiTolerance, "Toleransi gramasi"],
-            [siteConfig.stats.coldStorageTemp, "Suhu cold storage"],
-          ].map(([value, label]) => (
-            <StaggerItem key={label} className="text-center"><p className="font-display text-2xl font-extrabold sm:text-[38px] tracking-tight">{value}</p><p className="mt-1 text-xs text-white/80">{label}</p></StaggerItem>
-          ))}
-        </StaggerGroup>
-      </section>
-
-      <section className="inner-container pb-5 pt-2 sm:pb-6 sm:pt-3">
-        <Reveal className="grid gap-5 rounded-[24px] brand-wash p-5 md:grid-cols-[1fr_1.1fr] md:items-center sm:p-6">
-          <div>
-            <h2 className="inner-heading">Mitra manufaktur yang andal.</h2>
-            <p className="mt-2 text-sm leading-relaxed text-[#1b3b4b]/80">Transparansi bobot, keamanan pangan, dan inovasi rantai pasok digital.</p>
-          </div>
-          <div>
-            <ul className="space-y-2 text-sm text-[#1b3b4b]">
-              {["Potongan segar dan beku sesuai kebutuhan bisnis", "Kesegaran melalui ABF dan cold storage", "Ritel harian melalui Alfar Foodmart"].map((item) => (
-                <li key={item} className="flex items-start gap-2.5"><Check className="mt-0.5 size-4 shrink-0 rounded-full bg-[#e31e24] p-0.5 text-white" />{item}</li>
-              ))}
-            </ul>
-            <a href={siteConfig.foodmart.linktreeUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-2 text-sm font-bold text-[#e31e24] hover:text-[#c1151b]"><Store className="size-4" /> Alfar Foodmart <ArrowUpRight className="size-4" /></a>
-          </div>
+        <div className="grid gap-3 lg:grid-cols-[1.02fr_1fr]">
+          <Reveal className="relative isolate flex min-h-[230px] flex-col justify-between overflow-hidden rounded-[26px] bg-[#0d1f2a] p-5 text-white sm:p-7">
+            <img src="/images/landing/poultry-production.webp" alt="" loading="lazy" className="absolute inset-0 -z-20 h-full w-full object-cover object-[66%_center]" />
+            <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0d1f2a] via-[#0d1f2a]/90 to-[#0d1f2a]/35" />
+            <img src="/images/logos/logo-circle-red.png" alt="Alfar Butcher" className="size-12 object-contain" />
+            <div className="mt-8 max-w-sm">
+              <h2 className="font-display text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl">Mitra manufaktur yang andal.</h2>
+              <p className="mt-2 max-w-xs text-sm leading-relaxed text-white/85">Transparansi bobot, keamanan pangan, dan inovasi rantai pasok digital.</p>
+            </div>
+          </Reveal>
+          <StaggerGroup className="grid grid-cols-2 gap-3">
+            {[
+              { value: siteConfig.stats.dailyCapacity, label: "Kapasitas olah harian", surface: "brand-wash text-[#111d24]" },
+              { value: siteConfig.stats.activeSkus, label: "Varian produk", surface: "brand-dark text-white" },
+              { value: siteConfig.stats.gramasiTolerance, label: "Toleransi gramasi", surface: "bg-gradient-to-br from-[#e31e24] to-[#c1151b] text-white" },
+              { value: siteConfig.stats.coldStorageTemp, label: "Suhu cold storage", surface: "brand-wash text-[#111d24]" },
+            ].map(({ value, label, surface }) => (
+              <StaggerItem key={label} className={`flex min-h-[107px] flex-col justify-center rounded-[24px] p-4 sm:p-5 ${surface}`}>
+                <p className="font-display text-2xl font-extrabold tracking-tight tabular-nums sm:text-[40px]">{value}</p>
+                <p className="mt-1 text-xs opacity-80 sm:text-sm">{label}</p>
+              </StaggerItem>
+            ))}
+          </StaggerGroup>
+        </div>
+        <Reveal className="mt-3 grid gap-4 rounded-[24px] border border-[#1b3b4b]/10 brand-card p-4 sm:p-5 lg:grid-cols-[1fr_auto] lg:items-center">
+          <ul className="flex flex-col gap-3 text-sm font-medium text-[#1b3b4b] sm:flex-row sm:flex-wrap sm:gap-x-5">
+            {["Potongan segar & beku", "Kesegaran melalui ABF & cold storage", "Ritel harian Alfar Foodmart"].map((item) => (
+              <li key={item} className="flex items-start gap-2"><Check className="mt-0.5 size-4 shrink-0 rounded-full bg-[#e31e24] p-0.5 text-white" />{item}</li>
+            ))}
+          </ul>
+          <a href={siteConfig.foodmart.linktreeUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-bold text-[#e31e24] hover:text-[#c1151b]"><Store className="size-4" /> Alfar Foodmart <ArrowUpRight className="size-4" /></a>
         </Reveal>
       </section>
 

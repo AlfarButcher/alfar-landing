@@ -27,7 +27,7 @@ interface RevealProps extends HTMLMotionProps<"div"> {
 export function Reveal({
   children,
   delay = 0,
-  y = 22,
+  y = 12,
   className = "",
   ...rest
 }: RevealProps) {
@@ -55,7 +55,7 @@ interface StaggerGroupProps {
 export function StaggerGroup({
   children,
   className = "",
-  stagger = 0.065,
+  stagger = 0.045,
   delayChildren = 0.04,
 }: StaggerGroupProps) {
   return (
@@ -89,11 +89,10 @@ export function StaggerItem({
   return (
     <motion.div
       variants={{
-        hidden: { opacity: 0, y: 20, scale: 0.985 },
+        hidden: { opacity: 0, y: 10 },
         visible: {
           opacity: 1,
           y: 0,
-          scale: 1,
           transition: SPRING_SNAPPY,
         },
       }}

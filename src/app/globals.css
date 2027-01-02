@@ -260,3 +260,13 @@ body {
 }
 .footer-curve::before { left: -14%; transform: rotate(24deg); }
 .footer-curve::after { right: -14%; transform: rotate(-24deg); }
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes landing-photo-in {
+    from { opacity: .45; }
+    to { opacity: 1; }
+  }
+  .landing-hero-photo img {
+    animation: landing-photo-in .65s ease-out both;
+  }
+}

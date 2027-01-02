@@ -101,15 +101,15 @@ export function CatalogClient() {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.96 }}
                 transition={SPRING_SNAPPY}
-                className="group flex flex-col overflow-hidden rounded-[22px] border border-[#1b3b4b]/10 brand-card shadow-sm transition-shadow hover:border-[#e31e24]/35 hover:shadow-xl hover:shadow-[#1b3b4b]/[0.06]"
+                className="group flex flex-col overflow-hidden rounded-[22px] border border-[#1b3b4b]/10 brand-card shadow-sm transition-shadow hover:border-[#e31e24]/30 hover:shadow-lg hover:shadow-[#1b3b4b]/[0.08]"
               >
-                <div className="relative flex h-36 items-center justify-center overflow-hidden bg-white p-2 sm:h-40">
+                <div className="relative flex h-40 items-center justify-center overflow-hidden bg-white p-2 sm:h-44">
                   {product.image ? (
                     <img
                       src={product.image}
                       alt={product.name}
                       loading="lazy"
-                      className="h-full w-full scale-110 object-contain transition-transform duration-500 group-hover:scale-[1.15]"
+                      className="h-full w-full scale-[1.18] object-contain transition-transform duration-500 ease-out group-hover:scale-[1.27]"
                     />
                   ) : (
                     <div className="flex flex-col items-center gap-2 text-[#1b3b4b]/45">
@@ -159,7 +159,7 @@ export function CatalogClient() {
                       )}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 rounded-xl brand-red px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#c1151b]"
+                      className="inline-flex items-center gap-1 rounded-xl brand-red px-3.5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#c1151b]"
                     >
                       <span>Tanya Harga</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />
