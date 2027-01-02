@@ -1,15 +1,11 @@
-import type { ReactNode } from "react";
-
 export function PageVisual({
   id,
   image,
   alt,
-  children,
 }: {
   id: string;
   image: string;
   alt: string;
-  children?: ReactNode;
 }) {
   return (
     <div className="relative min-h-[220px] overflow-hidden rounded-[30px] brand-wash sm:min-h-[275px]">
@@ -22,7 +18,6 @@ export function PageVisual({
       </svg>
       <div className="absolute inset-0 overflow-hidden bg-[#1b3b4b]" style={{ clipPath: `url(#${id})` }}>
         <img src={image} alt={alt} className="h-full w-full object-cover" />
-        {children}
       </div>
     </div>
   );

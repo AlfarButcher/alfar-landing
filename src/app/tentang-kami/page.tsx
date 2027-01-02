@@ -28,9 +28,7 @@ export default function TentangKamiPage() {
             <Link href="/fasilitas-produksi" className="mt-6 inline-flex items-center gap-2 rounded-2xl brand-red px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#c1151b]">Lihat Fasilitas & Tur 3D <ArrowRight className="size-4" /></Link>
           </Reveal>
           <Reveal delay={0.08}>
-            <PageVisual id="about-page-shape" image="/images/landing/boneless-preparation.webp" alt="Ilustrasi persiapan daging ayam segar">
-              <span className="absolute right-5 top-4 rounded-md bg-[#0d1f2a]/70 px-2 py-1 text-[10px] text-white">Ilustrasi produk</span>
-            </PageVisual>
+            <PageVisual id="about-page-shape" image="/images/landing/boneless-preparation.webp" alt="Persiapan daging ayam segar" />
           </Reveal>
         </div>
       </section>

@@ -32,9 +32,7 @@ export default function FasilitasProduksiPage() {
             </div>
           </Reveal>
           <Reveal delay={0.08}>
-            <PageVisual id="facility-page-shape" image="/images/landing/poultry-production.webp" alt="Ilustrasi fasilitas pengolahan daging ayam">
-              <span className="absolute right-5 top-4 rounded-md bg-[#0d1f2a]/75 px-2 py-1 text-[10px] text-white">Ilustrasi produksi</span>
-            </PageVisual>
+            <PageVisual id="facility-page-shape" image="/images/landing/poultry-production.webp" alt="Gambaran fasilitas pengolahan daging ayam" />
           </Reveal>
         </div>
       </section>

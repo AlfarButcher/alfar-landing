@@ -21,6 +21,7 @@ export function ContactClient() {
   const [segment, setSegment] = useState("HoReCa (Hotel / Resto / Cafe)");
   const [needs, setNeeds] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const salesWhatsappUrl = buildWhatsappUrl("Halo Alfar Butcher, saya ingin menanyakan pasokan B2B.");
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -46,7 +47,7 @@ export function ContactClient() {
             <p className="mt-4 text-base leading-relaxed text-[#1b3b4b]/85">Isi kebutuhan produk dan estimasi volume. Tim Sales B2B kami siap membantu melalui WhatsApp.</p>
             <div className="mt-6 flex items-center gap-3">
               <div className="flex size-11 shrink-0 items-center justify-center rounded-2xl brand-icon"><Phone className="size-5" /></div>
-              <div><p className="text-xs text-[#1b3b4b]/75">Sales B2B</p><p className="font-display font-bold">{siteConfig.whatsappDisplay}</p></div>
+              <div><p className="text-xs text-[#1b3b4b]/75">Sales B2B</p><a href={salesWhatsappUrl} target="_blank" rel="noopener noreferrer" className="font-display font-bold transition hover:text-[#e31e24]">{siteConfig.whatsappDisplay}</a></div>
             </div>
           </Reveal>
 
@@ -113,7 +114,7 @@ export function ContactClient() {
                     required
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    placeholder="0812-xxxx-xxxx"
+                    placeholder="08xx-xxxx-xxxx"
                     className="mt-1.5 w-full rounded-xl border border-[#1b3b4b]/15 bg-[#f8f7f4]/70 px-3 py-2.5 text-sm text-[#111d24] focus:border-[#e31e24] focus:bg-white focus:outline-none"
                   />
                 </div>
@@ -190,7 +191,7 @@ export function ContactClient() {
                 </li>
                 <li className="flex items-center gap-3">
                   <Phone className="h-4 w-4 shrink-0 text-[#ff5a5f]" />
-                  <span>{siteConfig.whatsappDisplay}</span>
+                  <a href={salesWhatsappUrl} target="_blank" rel="noopener noreferrer" className="transition hover:text-white">{siteConfig.whatsappDisplay}</a>
                 </li>
                 <li className="flex items-center gap-3">
                   <Mail className="h-4 w-4 shrink-0 text-[#ff5a5f]" />

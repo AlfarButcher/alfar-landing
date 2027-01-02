@@ -8,8 +8,8 @@ export const siteConfig = {
     "Kawasan Industri & Pengolahan Pangan Soreang, Kabupaten Bandung, Jawa Barat 40911", // Placeholder alamat jalan lengkap
   googleMapsUrl:
     "https://maps.google.com/?q=Soreang,Kabupaten+Bandung,Jawa+Barat",
-  whatsappNumber: "6281200000000", // Placeholder — ganti dengan nomor WA Sales B2B resmi
-  whatsappDisplay: "+62 812-0000-0000", // Placeholder
+  whatsappNumber: "6285174264123",
+  whatsappDisplay: "0851-7426-4123",
   email: "info@alfar.id",
   salesEmail: "b2b@alfar.id",
   operatingHours: "Senin – Sabtu · 06.00 – 17.00 WIB (Pengiriman Cold Chain 24 Jam)",

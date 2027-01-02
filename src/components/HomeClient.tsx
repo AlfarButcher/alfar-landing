@@ -80,9 +80,8 @@ export function HomeClient() {
         <div className="landing-hero-visual relative mx-5 sm:mx-8 lg:absolute lg:inset-y-0 lg:right-0 lg:mx-0 lg:h-full lg:w-[56%]">
           <div aria-hidden="true" className="landing-hero-ribbon absolute inset-0" />
           <div className="landing-hero-photo absolute inset-0 overflow-hidden bg-[#1b3b4b]">
-            <img src="/images/landing/poultry-production.webp" alt="Ilustrasi proses pengolahan daging ayam" fetchPriority="high" className="h-full w-full object-cover object-[66%_center]" />
+            <img src="/images/landing/poultry-production.webp" alt="Gambaran proses pengolahan daging ayam" fetchPriority="high" className="h-full w-full object-cover object-[66%_center]" />
             <div aria-hidden="true" className="landing-hero-corner absolute inset-0 bg-white/30" />
-            <span className="absolute right-4 bottom-3 rounded-md bg-[#0d1f2a]/65 px-2 py-1 text-[10px] text-white">Ilustrasi produksi</span>
           </div>
         </div>
       </section>
@@ -105,7 +104,7 @@ export function HomeClient() {
         <div className="grid items-center gap-6 md:grid-cols-2 lg:gap-10">
           <Reveal className="relative h-[220px] rounded-[28px] brand-wash sm:h-[280px]">
             <div className="landing-about-photo absolute inset-0 overflow-hidden bg-[#1b3b4b]">
-              <img src="/images/landing/boneless-preparation.webp" alt="Ilustrasi potongan dada dan paha ayam segar" loading="lazy" className="h-full w-full object-cover" />
+              <img src="/images/landing/boneless-preparation.webp" alt="Potongan dada dan paha ayam segar" loading="lazy" className="h-full w-full object-cover" />
             </div>
           </Reveal>
           <Reveal delay={0.06}>
