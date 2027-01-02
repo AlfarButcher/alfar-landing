@@ -42,11 +42,10 @@ export function ContactClient() {
       <section className="inner-hero">
         <div className="inner-container grid gap-6 lg:grid-cols-[.9fr_1.1fr] lg:items-start lg:gap-12">
           <Reveal className="max-w-xl lg:pt-4">
-            <p className="inner-eyebrow">Hubungi Alfar Butcher</p>
-            <h1 className="inner-title mt-4">Mulai kebutuhan pasokan Anda<span className="text-[#e31e24]">.</span></h1>
+            <h1 className="inner-title">Mulai kebutuhan pasokan Anda<span className="text-[#e31e24]">.</span></h1>
             <p className="mt-4 text-base leading-relaxed text-[#1b3b4b]/85">Isi kebutuhan produk dan estimasi volume. Tim Sales B2B kami siap membantu melalui WhatsApp.</p>
             <div className="mt-6 flex items-center gap-3">
-              <div className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-[#e31e24]/8 text-[#e31e24]"><Phone className="size-5" /></div>
+              <div className="flex size-11 shrink-0 items-center justify-center rounded-2xl brand-icon"><Phone className="size-5" /></div>
               <div><p className="text-xs text-[#1b3b4b]/75">Sales B2B</p><p className="font-display font-bold">{siteConfig.whatsappDisplay}</p></div>
             </div>
           </Reveal>
@@ -55,10 +54,10 @@ export function ContactClient() {
           <div className="min-w-0 lg:row-span-2">
             <form
               onSubmit={handleSubmit}
-              className="space-y-5 rounded-[28px] border border-[#1b3b4b]/10 bg-white p-5 shadow-sm sm:p-8"
+              className="space-y-4 rounded-[28px] border border-[#1b3b4b]/10 brand-card p-5 shadow-sm sm:p-6"
             >
               <div className="border-b border-[#1b3b4b]/10 pb-4"><h2 className="font-display text-xl font-extrabold">Permintaan penawaran B2B</h2><p className="mt-1 text-xs text-[#1b3b4b]/75">Lengkapi informasi berikut.</p></div>
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid gap-3 sm:grid-cols-2">
                 <div>
                   <label
                     htmlFor="rfq-name"
@@ -75,7 +74,7 @@ export function ContactClient() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Contoh: Budi Santoso"
-                    className="mt-1.5 w-full rounded-xl border border-[#1b3b4b]/15 bg-[#f8f7f4]/70 px-4 py-3 text-sm text-[#111d24] focus:border-[#e31e24] focus:bg-white focus:outline-none"
+                    className="mt-1.5 w-full rounded-xl border border-[#1b3b4b]/15 bg-[#f8f7f4]/70 px-3 py-2.5 text-sm text-[#111d24] focus:border-[#e31e24] focus:bg-white focus:outline-none"
                   />
                 </div>
                 <div>
@@ -93,12 +92,12 @@ export function ContactClient() {
                     value={company}
                     onChange={(e) => setCompany(e.target.value)}
                     placeholder="Restoran / Katering / Retail"
-                    className="mt-1.5 w-full rounded-xl border border-[#1b3b4b]/15 bg-[#f8f7f4]/70 px-4 py-3 text-sm text-[#111d24] focus:border-[#e31e24] focus:bg-white focus:outline-none"
+                    className="mt-1.5 w-full rounded-xl border border-[#1b3b4b]/15 bg-[#f8f7f4]/70 px-3 py-2.5 text-sm text-[#111d24] focus:border-[#e31e24] focus:bg-white focus:outline-none"
                   />
                 </div>
               </div>
 
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid gap-3 sm:grid-cols-2">
                 <div>
                   <label
                     htmlFor="rfq-phone"
@@ -115,7 +114,7 @@ export function ContactClient() {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="0812-xxxx-xxxx"
-                    className="mt-1.5 w-full rounded-xl border border-[#1b3b4b]/15 bg-[#f8f7f4]/70 px-4 py-3 text-sm text-[#111d24] focus:border-[#e31e24] focus:bg-white focus:outline-none"
+                    className="mt-1.5 w-full rounded-xl border border-[#1b3b4b]/15 bg-[#f8f7f4]/70 px-3 py-2.5 text-sm text-[#111d24] focus:border-[#e31e24] focus:bg-white focus:outline-none"
                   />
                 </div>
                 <div>
@@ -129,7 +128,7 @@ export function ContactClient() {
                     id="rfq-segment"
                     value={segment}
                     onChange={(e) => setSegment(e.target.value)}
-                    className="mt-1.5 w-full rounded-xl border border-[#1b3b4b]/15 bg-[#f8f7f4]/70 px-4 py-3 text-sm text-[#111d24] focus:border-[#e31e24] focus:bg-white focus:outline-none"
+                    className="mt-1.5 w-full rounded-xl border border-[#1b3b4b]/15 bg-[#f8f7f4]/70 px-3 py-2.5 text-sm text-[#111d24] focus:border-[#e31e24] focus:bg-white focus:outline-none"
                   >
                     <option>HoReCa (Hotel / Resto / Cafe)</option>
                     <option>Modern Trade / Q-Commerce</option>
@@ -149,18 +148,18 @@ export function ContactClient() {
                 </label>
                 <textarea
                   id="rfq-needs"
-                  rows={4}
+                  rows={3}
                   required
                   value={needs}
                   onChange={(e) => setNeeds(e.target.value)}
                   placeholder="Contoh: BSB 500gr 200 pack/minggu, Middle Wing 100 kg/minggu, kirim ke Bandung Kota..."
-                  className="mt-1.5 w-full rounded-xl border border-[#1b3b4b]/15 bg-[#f8f7f4]/70 px-4 py-3 text-sm text-[#111d24] focus:border-[#e31e24] focus:bg-white focus:outline-none"
+                  className="mt-1.5 w-full rounded-xl border border-[#1b3b4b]/15 bg-[#f8f7f4]/70 px-3 py-2.5 text-sm text-[#111d24] focus:border-[#e31e24] focus:bg-white focus:outline-none"
                 />
               </div>
 
               <button
                 type="submit"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#e31e24] px-6 py-3.5 text-sm font-semibold text-white shadow-md shadow-[#e31e24]/25 transition hover:bg-[#c1151b] sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-2xl brand-red px-5 py-3 text-sm font-semibold text-white shadow-md shadow-[#e31e24]/25 transition hover:bg-[#c1151b] sm:w-auto"
               >
                 <Send className="h-4 w-4" />
                 <span>Kirim Permintaan via WhatsApp</span>
@@ -180,11 +179,11 @@ export function ContactClient() {
 
           {/* Info Column */}
           <div className="space-y-3 lg:col-start-1">
-            <div className="space-y-4 rounded-[24px] bg-[#1b3b4b] p-6 text-white">
+            <div className="space-y-4 rounded-[24px] brand-dark p-5 text-white">
               <h2 className="font-display text-xl font-extrabold">
                 Lokasi &amp; Kontak Pabrik
               </h2>
-              <ul className="space-y-4 text-sm text-white/80">
+              <ul className="space-y-3 text-sm text-white/80">
                 <li className="flex items-start gap-3">
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#ff5a5f]" />
                   <span>{siteConfig.addressFull}</span>
@@ -216,7 +215,7 @@ export function ContactClient() {
               </div>
             </div>
 
-            <div className="rounded-[24px] border border-[#1b3b4b]/10 bg-white p-5 shadow-sm">
+            <div className="rounded-[24px] border border-[#1b3b4b]/10 brand-wash p-4 shadow-sm">
               <div className="flex items-center gap-2 text-[#e31e24]">
                 <Store className="h-4 w-4" />
                 <span className="text-xs font-bold uppercase tracking-wider">

@@ -12,7 +12,7 @@ export function PageVisual({
   children?: ReactNode;
 }) {
   return (
-    <div className="relative min-h-[260px] overflow-hidden rounded-[30px] bg-[#1b3b4b]/10 sm:min-h-[330px]">
+    <div className="relative min-h-[220px] overflow-hidden rounded-[30px] brand-wash sm:min-h-[275px]">
       <svg aria-hidden="true" width="0" height="0" className="absolute">
         <defs>
           <clipPath id={id} clipPathUnits="objectBoundingBox">

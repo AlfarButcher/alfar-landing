@@ -36,23 +36,22 @@ export function CatalogClient() {
   }, [selectedCategory, search]);
 
   return (
-    <div className="inner-page pb-12 sm:pb-16">
+    <div className="inner-page pb-7 sm:pb-10">
       <section className="inner-hero">
        <div className="inner-container">
         <Reveal className="grid items-center gap-7 md:grid-cols-[1.1fr_.9fr] lg:gap-14">
           <div className="max-w-2xl">
-            <p className="inner-eyebrow">Katalog Produk Alfar Butcher</p>
-            <h1 className="inner-title mt-4">Potongan pilihan. Kualitas terstandar<span className="text-[#e31e24]">.</span></h1>
+            <h1 className="inner-title">Potongan pilihan. Kualitas terstandar<span className="text-[#e31e24]">.</span></h1>
             <p className="mt-4 text-base leading-relaxed text-[#1b3b4b]/85">Produk segar, beku, dan olahan dalam kemasan retail maupun curah B2B.</p>
           </div>
-          <div className="grid grid-cols-3 gap-2 overflow-hidden rounded-[26px] bg-[#1b3b4b]/7 p-3 sm:p-5">
+          <div className="grid grid-cols-3 gap-2 overflow-hidden rounded-[26px] brand-wash p-3 sm:p-4">
             {[
               ["/images/products/dada-boneless.jpg", "Boneless"],
               ["/images/products/ayam-potong.jpg", "Karkas"],
               ["/images/products/chicken-saikoro.jpg", "Olahan"],
             ].map(([image, name], index) => (
               <div key={name} className={`overflow-hidden rounded-2xl bg-white text-center ${index === 0 ? "rounded-tl-[40%]" : index === 2 ? "rounded-br-[40%]" : ""}`}>
-                <img src={image} alt={name} className="aspect-square w-full object-contain" />
+                <img src={image} alt={name} className="h-24 w-full object-contain sm:h-32 lg:h-36" />
                 <p className="pb-3 text-xs font-semibold text-[#1b3b4b]">{name}</p>
               </div>
             ))}
@@ -107,7 +106,7 @@ export function CatalogClient() {
         {/* Product Grid */}
         <motion.div
           layout
-          className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+          className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
         >
           <AnimatePresence mode="popLayout">
             {filtered.map((product) => (
@@ -118,9 +117,9 @@ export function CatalogClient() {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.96 }}
                 transition={SPRING_SNAPPY}
-                className="group flex flex-col overflow-hidden rounded-[22px] border border-[#1b3b4b]/10 bg-white shadow-sm transition-shadow hover:border-[#e31e24]/35 hover:shadow-xl hover:shadow-[#1b3b4b]/[0.06]"
+                className="group flex flex-col overflow-hidden rounded-[22px] border border-[#1b3b4b]/10 brand-card shadow-sm transition-shadow hover:border-[#e31e24]/35 hover:shadow-xl hover:shadow-[#1b3b4b]/[0.06]"
               >
-                <div className="relative flex h-52 items-center justify-center overflow-hidden bg-white p-4 sm:h-56">
+                <div className="relative flex h-40 items-center justify-center overflow-hidden bg-white p-3 sm:h-44">
                   {product.image ? (
                     <img
                       src={product.image}
@@ -144,19 +143,19 @@ export function CatalogClient() {
                   </span>
                 </div>
 
-                <div className="flex flex-1 flex-col justify-between border-t border-[#1b3b4b]/8 p-4">
+                <div className="flex flex-1 flex-col justify-between border-t border-[#1b3b4b]/8 p-3.5">
                   <div>
                     <p className="font-mono text-[11px] font-semibold text-[#1b3b4b]/55">
                       {product.sku} · {product.unit}
                     </p>
-                    <h2 className="mt-1 font-display text-lg font-extrabold text-[#111d24]">
+                    <h2 className="mt-1 font-display text-base font-extrabold text-[#111d24]">
                       {product.name}
                     </h2>
                     <p className="mt-1.5 text-xs leading-relaxed text-[#1b3b4b]/75">
                       {product.description}
                     </p>
 
-                    <div className="mt-3 flex flex-wrap gap-1.5">
+                    <div className="mt-2 flex flex-wrap gap-1">
                       {product.recommendedFor.map((tag) => (
                         <span
                           key={tag}
@@ -168,7 +167,7 @@ export function CatalogClient() {
                     </div>
                   </div>
 
-                  <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#1b3b4b]/10 pt-3">
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#1b3b4b]/10 pt-3">
                     <div>
                       <p className="text-[10px] uppercase tracking-wider text-[#1b3b4b]/50">
                         Gramasi
@@ -183,7 +182,7 @@ export function CatalogClient() {
                       )}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 rounded-xl bg-[#e31e24] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#c1151b]"
+                      className="inline-flex items-center gap-1 rounded-xl brand-red px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#c1151b]"
                     >
                       <span>Tanya Harga</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />
@@ -207,8 +206,8 @@ export function CatalogClient() {
         )}
 
         {/* Custom Cut + Retail Alfar Foodmart Strip */}
-        <div className="mt-10 grid gap-4 lg:grid-cols-2">
-          <div className="flex flex-col justify-between rounded-3xl bg-[#1b3b4b] p-7 text-white">
+        <div className="mt-7 grid gap-3 lg:grid-cols-2">
+          <div className="flex flex-col justify-between rounded-3xl brand-dark p-5 text-white">
             <div>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold">
                 <SlidersHorizontal className="h-3.5 w-3.5 text-[#ff5a5f]" />
@@ -238,7 +237,7 @@ export function CatalogClient() {
             </div>
           </div>
 
-          <div className="flex flex-col justify-between rounded-3xl border border-[#1b3b4b]/10 bg-white p-7 shadow-sm">
+          <div className="flex flex-col justify-between rounded-3xl border border-[#1b3b4b]/10 brand-wash p-5 shadow-sm">
             <div>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#e31e24]/10 px-3 py-1 text-xs font-bold text-[#e31e24]">
                 <Store className="h-3.5 w-3.5" />

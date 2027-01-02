@@ -155,40 +155,21 @@ body {
 }
 
 .inner-hero {
-  padding-top: 112px;
-  padding-bottom: 36px;
-  background: linear-gradient(180deg, rgba(248,247,244,.8), white);
+  padding-top: 100px;
+  padding-bottom: 24px;
+  background: radial-gradient(ellipse at 93% 4%, rgba(27,59,75,.13), transparent 45%), radial-gradient(ellipse at 9% 5%, rgba(227,30,36,.08), transparent 42%), linear-gradient(180deg, #f8f7f4, white 95%);
 }
 
-.inner-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  width: fit-content;
-  border-radius: 999px;
-  padding: 6px 12px;
-  background: rgba(227,30,36,.07);
-  color: var(--brand-navy);
-  font-size: 12px;
-  font-weight: 600;
-}
-.inner-eyebrow::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  background: var(--brand-red);
-  border-radius: 50%;
-}
 .inner-title {
   font-family: var(--font-plus-jakarta), sans-serif;
-  font-size: clamp(2.25rem, 4.2vw, 3.65rem);
+  font-size: clamp(2rem, 3.7vw, 3.25rem);
   font-weight: 800;
   letter-spacing: -.045em;
   line-height: 1.13;
 }
 .inner-heading {
   font-family: var(--font-plus-jakarta), sans-serif;
-  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
   font-weight: 800;
   letter-spacing: -.035em;
   line-height: 1.2;
@@ -196,8 +177,84 @@ body {
 
 @media (min-width: 640px) {
   .inner-container { padding-inline: 32px; }
-  .inner-hero { padding-top: 128px; padding-bottom: 48px; }
+  .inner-hero { padding-top: 112px; padding-bottom: 32px; }
 }
 @media (min-width: 1024px) {
   .inner-container { padding-inline: 40px; }
 }
+
+/* Brand gradients use the existing Alfar reds, navies, and warm neutrals. */
+.brand-wash {
+  background: radial-gradient(ellipse at 100% 0%, rgba(27,59,75,.12), transparent 64%),
+    linear-gradient(135deg, #f8f7f4, #fff 52%, rgba(227,30,36,.05));
+}
+.brand-dark {
+  background: radial-gradient(ellipse at 100% 105%, rgba(227,30,36,.38), transparent 60%),
+    linear-gradient(120deg, #0d1f2a, #1b3b4b);
+}
+.brand-red {
+  background: linear-gradient(125deg, #e31e24, #c1151b);
+}
+.brand-red:hover { background: #c1151b; }
+.brand-icon {
+  background: linear-gradient(145deg, rgba(227,30,36,.14), rgba(227,30,36,.045));
+  color: var(--brand-red);
+}
+.brand-metric {
+  background: linear-gradient(118deg, #1b3b4b, #0d1f2a 65%, #1b3b4b);
+  color: white;
+}
+.brand-card {
+  background: linear-gradient(150deg, #fff 55%, rgba(27,59,75,.035));
+  box-shadow: 0 6px 20px -16px rgba(27,59,75,.3);
+}
+.brand-gradient-text {
+  color: var(--brand-red);
+  background: linear-gradient(115deg, #e31e24, #c1151b);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.landing-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-bottom: 16px;
+  background: radial-gradient(ellipse at 12% 10%, rgba(227,30,36,.10), transparent 43%),
+    radial-gradient(ellipse at 75% 100%, rgba(27,59,75,.14), transparent 45%),
+    linear-gradient(125deg, #f8f7f4, #fff 58%);
+}
+.landing-hero-copy { padding-top: 96px; padding-bottom: 18px; }
+.landing-hero-visual { flex: 1; min-height: clamp(160px, 29svh, 300px); }
+.landing-hero-ribbon { background: linear-gradient(135deg, rgba(227,30,36,.24), rgba(27,59,75,.23), rgba(27,59,75,.08)); }
+@media (min-width: 640px) {
+  .landing-hero-copy { padding-top: 108px; padding-bottom: 24px; }
+}
+@media (min-width: 1024px) {
+  .landing-hero { padding-bottom: 0; }
+  .landing-hero-copy { padding-top: 100px; padding-bottom: 64px; }
+  .landing-hero-visual { min-height: 0; }
+}
+@media (max-width: 639px) and (max-height: 720px) {
+  .landing-hero-copy { padding-top: 84px; padding-bottom: 14px; }
+  .landing-hero-title { font-size: 34px; }
+}
+.footer-curve {
+  background: radial-gradient(ellipse at 50% -20%, rgba(227,30,36,.32), transparent 55%),
+    linear-gradient(115deg, #0d1f2a, #1b3b4b 48%, #0d1f2a);
+}
+.footer-curve::before,
+.footer-curve::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  width: 62%;
+  height: 180%;
+  top: -100%;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 50%;
+}
+.footer-curve::before { left: -14%; transform: rotate(24deg); }
+.footer-curve::after { right: -14%; transform: rotate(-24deg); }
